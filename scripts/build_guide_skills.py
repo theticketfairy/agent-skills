@@ -271,8 +271,8 @@ def how_to_work(family):
             "supplied details and existing approval or draft-only scope. Omit optional details they "
             "did not supply and ask only for required missing details. Never invent terms or paste "
             "a placeholder as a completed request.\n"
-            "\nIf the organiser MCP is connected, inspect its available tools and use them for the "
-            "task when access allows. The hosted server does not offer refunds or deletions.\n"
+            "\nIf the organiser MCP is connected, inspect its live tool list and use the tools available "
+            "for the task when the organiser's access and approval allow.\n"
         )
     return guidance
 

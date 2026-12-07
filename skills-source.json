@@ -33,7 +33,7 @@
       "guide_export_sha256": "08f8f5853b12f010d09272afc15340f56bf99470f0c309d2148c77342dfcf236",
       "cli_commit": "816be8078e14d543043baca03e940ba330fab726",
       "published_skill_sha256": "4d845c592e4f3f9faadfbb550c256f2daaad715d5bdf4e829c5a92b033d55d52",
-      "generated_skill_sha256": "f0ac0186beffc7e2653f11ca576a8bddc56a2eb16597566d25e80560fbda15b0",
+      "generated_skill_sha256": "d53f84320d66c0d93736d76dd1d042c01bbbcbcd3cc0654c353b7f29b1487627",
       "notes": "Generated using the six membership guides at platform_commit and this repository template; prompt examples are adapted to the organiser's actual request. Public index and published skill hashes record live discovery evidence."
     },
     "manage-orders-and-refunds": {

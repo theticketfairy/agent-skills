@@ -48,7 +48,7 @@ Before a refund, verify the actual associated event and that it explicitly enabl
 
 When suggesting a Fai prompt, replace placeholders with the organiser's actual request, supplied details and existing approval or draft-only scope. Omit optional details they did not supply and ask only for required missing details. Never invent terms or paste a placeholder as a completed request.
 
-If the organiser MCP is connected, inspect its available tools and use them for the task when access allows. The hosted server does not offer refunds or deletions.
+If the organiser MCP is connected, inspect its live tool list and use the tools available for the task when the organiser's access and approval allow.
 
 ## Guides
 

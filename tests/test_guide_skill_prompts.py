@@ -164,6 +164,12 @@ class GuideSkillPromptTest(unittest.TestCase):
         self.assertIn('Do not change the setting unless I separately request and approve it', result)
         self.assertNotIn('Turn it on.', result)
 
+    def test_membership_uses_live_organiser_tools_without_blanket_capability_claims(self):
+        guidance = build.how_to_work('memberships')
+        self.assertIn('inspect its live tool list', guidance)
+        self.assertIn("when the organiser's access and approval allow", guidance)
+        self.assertNotIn('does not offer refunds or deletions', guidance)
+
     def test_token_creation_output_stays_in_the_organisers_terminal(self):
         for verb in ('create', 'rotate'):
             paths = {'cli': {'commands': [{'does': 'Manage token',
