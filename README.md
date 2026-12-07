@@ -38,6 +38,7 @@ reads live from the guides MCP server at `https://www.ticketfairy.com/docs/mcp`.
 | [`manage-venue-pages`](skills/manage-venue-pages/SKILL.md) | Claim a Ticket Fairy venue page and keep its details current. |
 | [`read-event-reports`](skills/read-event-reports/SKILL.md) | Read Ticket Fairy event reports: sales, page views, buyers and what each figure counts. |
 | [`run-door-check-in`](skills/run-door-check-in/SKILL.md) | Run Ticket Fairy check-in at the door: scanning, entry rules, live check-in reports and wristbands. |
+| [`run-fan-memberships`](skills/run-fan-memberships/SKILL.md) | Set up fan memberships, tiers, perks, referrals and member care. |
 | [`run-event-production`](skills/run-event-production/SKILL.md) | Run daily event work: Today, tasks, the event inbox, call notes, team messages and feedback. |
 | [`book-and-advance-artists`](skills/book-and-advance-artists/SKILL.md) | Hold dates, make offers, send contracts, collect riders, advance performers and settle shows in Ticket Fairy. Use when an organiser books artists or speakers for an event. |
 | [`plan-the-running-order-and-show-day`](skills/plan-the-running-order-and-show-day/SKILL.md) | Build the running order and run of show, check clashes, share day sheets and call the show live in Ticket Fairy. Use when an organiser plans set times or runs show day. |
@@ -81,12 +82,12 @@ In Claude Code, you can also add them as a plugin:
 The repository is also an [Agent Plugin](https://agent-plugins.org/specification): `plugin.json` describes it,
 and `mcp.json` connects the public Ticket Fairy event search and guides MCP servers, which need no account.
 
-All 34 skill names are also advertised in the
+All 35 skill names are also advertised in the
 [public skill index](https://www.ticketfairy.com/.well-known/agent-skills/index.json).
 
 ## Focused collections
 
-These five public repositories provide focused collections from the 34-skill hub.
+These five public repositories provide focused collections from the 35-skill hub.
 They use the same canonical skill names; choose the collection for your task
 instead of installing duplicate copies from several sources.
 
@@ -95,7 +96,7 @@ instead of installing duplicate copies from several sources.
 | [Buyer ticketing skills](https://github.com/theticketfairy/buyer-ticketing-skills) | Public event discovery, supported agent checkout and browser handoff | [Browse](https://skills.sh/theticketfairy/buyer-ticketing-skills) | `npx skills add theticketfairy/buyer-ticketing-skills` |
 | [Event planning skills](https://github.com/theticketfairy/event-planning-skills) | Event setup, tickets, artists, team travel and show schedules | [Browse](https://skills.sh/theticketfairy/event-planning-skills) | `npx skills add theticketfairy/event-planning-skills` |
 | [Event operations skills](https://github.com/theticketfairy/event-operations-skills) | Orders, refunds, doors, crew, accreditation, site and reports | [Browse](https://skills.sh/theticketfairy/event-operations-skills) | `npx skills add theticketfairy/event-operations-skills` |
-| [Event marketing skills](https://github.com/theticketfairy/event-marketing-skills) | Buyer messaging, promotions, referrals, ads and social media | [Browse](https://skills.sh/theticketfairy/event-marketing-skills) | `npx skills add theticketfairy/event-marketing-skills` |
+| [Event marketing skills](https://github.com/theticketfairy/event-marketing-skills) | Buyer messaging, promotions, memberships, referrals, ads and social media | [Browse](https://skills.sh/theticketfairy/event-marketing-skills) | `npx skills add theticketfairy/event-marketing-skills` |
 | [Developer integration skills](https://github.com/theticketfairy/developer-integration-skills) | Account connection, CLI, MCP, API, webhooks and integrations | [Browse](https://skills.sh/theticketfairy/developer-integration-skills) | `npx skills add theticketfairy/developer-integration-skills` |
 
 ### Maintain one source

@@ -7,10 +7,10 @@
   "cli_commit": "4cd7a2cf3f0059196ae5314f8d3b1f19074b194b",
   "cli_version": "0.1.4",
   "public_index": "https://www.ticketfairy.com/.well-known/agent-skills/index.json",
-  "public_index_sha256": "ebd4297e61cde2e34158fd40d3f8ad50cba0091f45ee27e4f981cfbf0420736e",
-  "published_skill_count": 34,
+  "public_index_sha256": "5866ec942f0e1bdead0ad626b66a62dd6ad3cd99fda4bac1f17a87ac08c122d5",
+  "published_skill_count": 35,
   "preserved_existing_skill_names": 26,
-  "added_names": "Eight specialist names already advertised in the published skill index; no aliases or new API capabilities.",
+  "added_names": "Eight specialist names in the 2026-10-23 refresh; run-fan-memberships was added from the live public index on 2026-12-07.",
   "refreshed_entry_skills": [
     "find-event-tickets",
     "start-organising-events"
@@ -23,5 +23,68 @@
       "retrieved_on": "2026-10-23",
       "sha256": "251696faf6eaa8265d2d3a705800b52318eeaab5e0be356a23506b3d605ab44b"
     }
+  },
+  "additional_skill_sources": {
+    "run-fan-memberships": {
+      "source_url": "https://www.ticketfairy.com/.well-known/agent-skills/run-fan-memberships/SKILL.md",
+      "retrieved_on": "2026-12-07",
+      "public_index_sha256": "5866ec942f0e1bdead0ad626b66a62dd6ad3cd99fda4bac1f17a87ac08c122d5",
+      "platform_commit": "1182c58a41f03f8fa0fb29aafd285664077ee98b",
+      "guide_export_sha256": "08f8f5853b12f010d09272afc15340f56bf99470f0c309d2148c77342dfcf236",
+      "cli_commit": "816be8078e14d543043baca03e940ba330fab726",
+      "published_skill_sha256": "4d845c592e4f3f9faadfbb550c256f2daaad715d5bdf4e829c5a92b033d55d52",
+      "generated_skill_sha256": "21308578f9ac65f949e6605038a43fbc999d70bc5ce7af1a9b556f0983106c8a",
+      "notes": "Generated using the six membership guides at platform_commit and this repository template; prompt examples are adapted to the organiser's actual request. Public index and published skill hashes record live discovery evidence."
+    },
+    "manage-orders-and-refunds": {
+      "platform_commit": "f99f6653b9b7542acc1f8972067e2d7aa8006290",
+      "guide_export_sha256": "d588d704a2f39495458dff8088590ca2ec6fff24f5c43ee16b1e7b9e3e9ab4b0",
+      "skill_family_metadata_platform_commit": "1182c58a41f03f8fa0fb29aafd285664077ee98b",
+      "combined_export_sha256": "8eb89db9a1ba89c2be1ce3ee458154907bc2716b4f498e9b7d2de1e8cae0754a",
+      "cli_commit": "816be8078e14d543043baca03e940ba330fab726",
+      "generated_skill_sha256": "2ed224d0bb72586be6981e0c15659712b30d420e00a425c27b60d9fd7fe7fea6",
+      "notes": "Generated from the previous guide snapshot with the shared refund, credential and checkout-approval guidance. Current family metadata and CLI mutation-tool inventory were used for the build."
+    }
+  },
+  "initial_public_index_sha256": "ebd4297e61cde2e34158fd40d3f8ad50cba0091f45ee27e4f981cfbf0420736e",
+  "public_index_retrieved_on": "2026-12-07",
+  "guide_template_refresh_2026_12_07": {
+    "platform_commit": "f99f6653b9b7542acc1f8972067e2d7aa8006290",
+    "skill_family_metadata_platform_commit": "1182c58a41f03f8fa0fb29aafd285664077ee98b",
+    "combined_export_sha256": "8eb89db9a1ba89c2be1ce3ee458154907bc2716b4f498e9b7d2de1e8cae0754a",
+    "cli_commit": "816be8078e14d543043baca03e940ba330fab726",
+    "generated_skills": {
+      "book-and-advance-artists": "5116819a5b736777e9c1178317e6e309facc9a114d514f0bfd1a6051c7b0824e",
+      "book-hotels-and-travel-for-the-team": "349aab371e31b3188c226bb50516bcf4e01500e509663a508aad6704964d8c36",
+      "build-with-the-ticketfairy-api": "c2ae64abc492641becab31bd4acd691dffe0eec36d1fce6fa8d8addc6e8d25df",
+      "connect-ticketfairy-integrations": "32b1c37ca939a46fcaf9b75f7e87e4e195b89ca64bf279f5de1d554f0b202bed",
+      "email-and-market-to-buyers": "e6eeccf81e470d26566bc34a46d6e101d3c1c46201a8d0171bf916b79d34abb9",
+      "follow-event-type-playbooks": "dbf9f35c4fcb297ec90cd0a7e994b860cba4350a8ed481682988d7d8c2c1bfe9",
+      "get-paid-for-ticket-sales": "bd9917ced1d0f2551b6cb4e77227eb9e04864e7b168f714341b05b88000353b1",
+      "grow-sales-with-referrals": "6a3f2db283c7f9bd32da74b5816c07865f6f286d98fd0799dab4d50b034f31de",
+      "manage-brand-and-team": "f6ea9d03d339342ca8590c5eb8a9e756d781896c5a4a9a066d47550bc60cad90",
+      "manage-invitations-and-guest-lists": "59eb4121a88a783a10e9671987e7673863c9bca23b951a4737a106a4a30b29d4",
+      "manage-orders-and-refunds": "2ed224d0bb72586be6981e0c15659712b30d420e00a425c27b60d9fd7fe7fea6",
+      "manage-traders-and-exhibitors": "30aeb3dc74532a1ad5a374c8165afe052a3a7da9d417e854a6113ec97c27e651",
+      "manage-venue-pages": "e9c94901c280045a0c36eeef51825f1ae6a9a2604b0c478d311790d2c05b818d",
+      "plan-the-running-order-and-show-day": "26067e765ffd9bb9f4c964b875c0fa8880b8efbbe97138ccb19c3ce2fe2951c2",
+      "read-event-reports": "b5d9c3d7c033b36e7ce2793e54b690c77bb2a0be1cbcb5d5226dbefcc234c100",
+      "run-crew-and-volunteers": "2014422e6cc02070aee732eb7ff75ae14a1c708854823fd9c32dd53bcd784310",
+      "run-door-check-in": "cd87a0e192dd96e974d7393b578eaec9c3a050433600aaf5d3da60bb3530217a",
+      "run-event-accreditation": "5236efe51d716be74eb0a7ed1baf219fe28c876ce2cd9984b6bc750f4b3e7e0a",
+      "run-event-production": "1db61f386d15f87c131378c454d099d4d786cf26eea3154c99bd9a8df876bd66",
+      "run-event-social-media": "e8440f5b422c0c9fe9c45de187841f8f409ee0664974b2b94cd1615b181a8d08",
+      "run-event-workflows": "c44773ad97ba618e839d64e9c996def20585b14d9e1330838fbbe60d29e37374",
+      "run-promotions-and-discounts": "e16a6bcda900157bd63ef7b04c90695597e963e6ddd690b6337f68ba043dfa12",
+      "run-the-site-and-safety": "8d532324747b02935c9d7563d2191349096a16745ef95a899db00d2f2932b6c0",
+      "sell-passes-and-extras": "be2d0fd4a03f83c7b77feeae783293b91b80ecde80c93adc7bbbef526ce783af",
+      "set-up-event-tickets": "24a287d43ab3051df2c155e69f1a2aea4cd239546bf013bffdce11227c427932",
+      "solve-ticketing-problems": "f8b4f8164071b2e74e4485cd4ead718fd02ab959172faa30c76becf4d5bbba7a",
+      "track-advertising-campaigns": "4fecbf4f4021774c609ba30a0bc8a42d5b3d8fbf2e2f6237ca3c9dcacfb2b6f8",
+      "use-vault-and-capital": "540572c9fd621d3bedf7b3f5eb7702e63cca456e67589b2b4c6ea085bff40fc4",
+      "work-with-fai": "4f4632f0f141a71d3a0b6c04ffcddbec28373e4f29113406301fa99acd099515"
+    },
+    "notes": "Generated by appending the six membership guides from additional_skill_sources.run-fan-memberships.guide_export_sha256 to the 321-guide snapshot identified by source_guide_export_sha256. Both exports contain identical skill_families; the combined UTF-8 JSON uses json.dumps(..., ensure_ascii=False). Shared approval, credential and refund-handoff guidance comes from the generator.",
+    "source_guide_export_sha256": "d96ad5fc044cf89d7ddaeaa81071707816cb9218850be9034981866be1754797"
   }
 }

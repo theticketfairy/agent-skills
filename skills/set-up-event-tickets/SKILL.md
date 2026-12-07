@@ -28,19 +28,27 @@ This skill covers ticket types, release tiers, multi-day and timed entry, seatin
    - **Fai.** Fai is the assistant inside the organiser's dashboard. When a task is not on the
      command line, give the organiser the suggested prompt to paste into Fai.
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
-4. **Keep secrets out of the chat.** Codes, passwords and tokens that the organiser receives go
-   into the Ticket Fairy dashboard: the page that asks for them, or Fai there when the guide says
-   so. They never go into your conversation with the organiser.
+4. **Keep secrets out of the chat.** The organiser enters passwords, API keys and emailed
+   verification or refund authorisation codes in the Ticket Fairy field that asks for them or
+   in their own terminal. Keep API keys, access tokens, refresh tokens and other secrets out of model-visible tool output.
+   A client runtime can handle claim-issued credentials outside model-visible tool output and
+   attach them to authorised requests. If the claim runtime is unavailable, use the CLI or Personal Access Token
+   method when it keeps credentials outside model-visible output. If no safe credential path is available,
+   use the organiser’s dashboard instead.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
    approved brand, event and recipients, and only what the person's team role allows.
-6. **Organiser access does not authorise ticket payments.** A buyer uses a separate supported
-   checkout with their explicit approval, or pays in the browser. Bank, tax and payout details
-   stay in the organiser's own browser.
+6. **Organiser access does not authorise ticket payments.** Use a separate supported checkout or
+   the buyer's browser. Before payment, the buyer explicitly approves the exact tickets, quantity,
+   seller, final total and currency. Reuse approval only for the same buyer and pending checkout
+   when those terms match; ask again when a material term changes. Obtain new approval for a separate purchase,
+   even when its terms match. Bank, tax and payout details stay in the organiser's own browser.
 7. **Recover the original result after an uncertain change.** Read the original order or operation
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
+
+Before a refund, verify the actual associated event and that it explicitly enables that kind of refund. If the association or relevant setting is off or unknown, stop; never substitute another event. For a dashboard order refund, use Fai `get_event_details` or organiser MCP `get_event` to check `flagAllowDashboardRefunds` is explicitly true before requesting a code and again immediately before issuing a refund. Buyer self-service uses `flagAllowCustomerRefund`; `flagAllowCustomerRefundBeforePostponed` controls the pre-postponement option; neither setting substitutes for dashboard permission or establishes permission for Freefund deposit refunds. Other refund types require their own applicable event permission and eligibility checks. Do not enable refunds merely to process a refund, even if a guide suggests it; change a setting only when the organiser separately requests and authorises it.
 
 ## Guides
 
@@ -156,7 +164,7 @@ Prompt for Fai: "Open pending order <ORDER NUMBER> for <EVENT NAME>. Show me the
 
 Slug `cancel-an-event`. Guide: https://www.ticketfairy.com/guides/cancel-an-event
 
-Mark the event cancelled so Ticket Fairy support refunds every order, and tell ticket holders yourself before the refund emails reach them.
+If cancelling would initiate a refund, verify the relevant event permission first; do not cancel if that permission is disabled or unknown. If the refund effect cannot be established, do not cancel. When cancellation will not initiate a refund, the authorised cancellation can proceed. Tell ticket holders and check each order before promising a refund.
 
 For: Ending an event after you have already sold tickets.
 
@@ -168,7 +176,7 @@ Command line:
 
 CLI MCP tools that read: `select_event`, `get_event`.
 
-Prompt for Fai: "Open Event Details for <EVENT NAME>, tell me how many orders it has, and draft an email telling ticket holders it is cancelled and their refund is on the way"
+Prompt for Fai: "Open Event Details for <EVENT NAME>, tell me how many orders it has, and draft an email telling ticket holders it is cancelled. Do not promise a refund before it is confirmed."
 
 #### Then: Check the refunds have gone out
 
