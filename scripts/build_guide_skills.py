@@ -19,6 +19,7 @@ in the guides: an agent reads them live with the guides MCP server, so a skill
 never carries a stale copy.
 """
 
+import copy
 import json
 import re
 import sys
@@ -205,16 +206,18 @@ HOW_TO_WORK = """## How to work
    - **Fai.** Fai is the assistant inside the organiser's dashboard. When a task is not on the
      command line, give the organiser the suggested prompt to paste into Fai.
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
-4. **Keep secrets out of the chat.** Codes, passwords and tokens that the organiser receives go
-   into the Ticket Fairy dashboard: the page that asks for them, or Fai there when the guide says
-   so. They never go into your conversation with the organiser.
+4. **Keep secrets out of the chat.** The organiser enters passwords, API keys, access tokens and
+   emailed verification or refund authorisation codes directly in the Ticket Fairy dashboard field
+   that asks for them or in their own terminal. An external assistant must not receive them,
+   including through a tool call or shell command.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
    approved brand, event and recipients, and only what the person's team role allows.
-6. **Organiser access does not authorise ticket payments.** A buyer uses a separate supported
-   checkout with their explicit approval, or pays in the browser. Bank, tax and payout details
-   stay in the organiser's own browser.
+6. **Organiser access does not authorise ticket payments.** Use a separate supported checkout or
+   the buyer's browser. Before payment, the buyer explicitly approves the exact tickets, quantity,
+   seller, final total and currency. Keep existing approval when those terms match; ask again when
+   a material term changes. Bank, tax and payout details stay in the organiser's own browser.
 7. **Recover the original result after an uncertain change.** Read the original order or operation
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
@@ -255,7 +258,7 @@ REFUND_GUIDANCE = (
 
 
 def how_to_work(family):
-    if family not in ('memberships', 'checkout-and-orders'):
+    if family not in ('memberships', 'checkout-and-orders', 'event-setup', 'workflows'):
         return HOW_TO_WORK
     guidance = HOW_TO_WORK + "\n" + REFUND_GUIDANCE + "\n"
     if family == 'memberships':
@@ -274,7 +277,115 @@ def bullet_list(items):
     return '\n'.join(f'- {item}' for item in items)
 
 
+def corrected_guide(guide):
+    """Keep examples consistent with refund availability and private code entry."""
+    guide = copy.deepcopy(guide)
+    slug = guide.get('slug')
+    paths = guide.get('agent_paths') or {}
+    if slug == 'cancel-an-event':
+        guide['summary'] = (
+            'Cancel the event only when it explicitly enables refunds: cancellation can initiate refund processing. '
+            'If the setting is disabled or cannot be verified, do not cancel. Tell ticket holders and '
+            'check each order before promising a refund.'
+        )
+        paths['fai_prompt'] = (
+            'Open Event Details for <EVENT NAME>, tell me how many orders it has, and draft an email '
+            'telling ticket holders it is cancelled. Do not promise a refund before it is confirmed.'
+        )
+    if slug == 'change-or-call-off-an-event':
+        guide['summary'] += (
+            ' Before cancelling, verify that the event explicitly enables refunds: cancellation can initiate '
+            'refund processing. If the setting is disabled or cannot be verified, do not cancel.'
+        )
+    if slug == 'password-protect-your-event':
+        paths['summary'] = (
+            'Fai can open the event settings. Add or replace passwords yourself in the dashboard, test a '
+            'replacement before removing the old one, and turn protection on only after a password is saved. '
+            'Never share a password with an assistant.'
+        )
+        paths['fai_prompt'] = (
+            'Open the password settings for <EVENT NAME> so I can enter passwords privately in the dashboard. '
+            'Do not ask me to share them in chat.'
+        )
+    if slug == 'protect-hide-and-redirect-pages-on-your-event-website':
+        paths['summary'] = (
+            'Enter or change page passwords yourself in the website dashboard. Fai can open the page, hide it '
+            'from search engines, remove a password after approval, set the unknown-address page and manage redirects.'
+        )
+        paths['fai_prompt'] = (
+            'Open the Crew briefing page on my <WEBSITE NAME> website so I can enter its password privately. '
+            'Help me hide it from search engines; do not ask me to share the password in chat.'
+        )
+    if slug == 'refund-an-order':
+        paths['summary'] = (
+            'Fai can find the order, show the buyer and amount, and request a refund authorisation code '
+            'when the event explicitly enables refunds. The organiser enters the code privately in the '
+            'Ticket Fairy dashboard or their own terminal. MCP exposes refund tools, but an external '
+            'assistant must not receive the code, including in a tool call.'
+        )
+        paths['fai_prompt'] = (
+            'Find order <ORDER NUMBER> on <EVENT NAME>, show me the buyer, tickets and amount, and '
+            'request the refund authorisation code. I will enter the code privately in the Ticket Fairy '
+            'dashboard or my own terminal; do not ask me to share it with an external assistant.'
+        )
+        for command in (paths.get('cli') or {}).get('commands') or []:
+            if '--code <CODE>' in command.get('run', ''):
+                command['does'] = 'In your own terminal, enter the code privately to refund the order'
+    for follow_up in guide.get('follow_ups') or []:
+        follow_paths = follow_up.get('agent_paths') or {}
+        if slug == 'find-your-way-around-the-dashboard-home' and follow_up.get('heading') == 'Accept or decline an invitation':
+            follow_paths['summary'] = (
+                'Fai can list your invitations. Open the invitation in the dashboard and enter the emailed '
+                'verification code yourself to accept or decline it; do not share the code with an assistant.'
+            )
+        if slug == 'password-protect-your-event' and follow_up.get('heading') == 'Replace a shared password':
+            follow_paths['summary'] = (
+                'Open the event password settings and replace the password yourself in the dashboard. '
+                'Test the new password before removing the old one; do not share either with an assistant.'
+            )
+            follow_paths['fai_prompt'] = (
+                'Open the password settings for <EVENT NAME> so I can add and test a replacement privately. '
+                'Do not ask for either password in chat or remove the old one before I test the replacement.'
+            )
+        if slug == 'password-protect-your-event' and follow_up.get('heading') == 'Review sales made with each password':
+            follow_paths['summary'] = (
+                'Open Sales by Password in the dashboard so the organiser can review the report privately. '
+                'Do not disclose password values to an assistant.'
+            )
+            follow_paths['fai_prompt'] = (
+                'Open Sales by Password for <EVENT NAME> so I can review it privately. '
+                'Do not show password values in chat.'
+            )
+        if slug == 'protect-hide-and-redirect-pages-on-your-event-website' and follow_up.get('heading') == 'Change or remove a page password':
+            follow_paths['summary'] = (
+                'Change a page password yourself in the website dashboard. Fai can remove it after your approval '
+                'without receiving the password.'
+            )
+        if slug == 'let-buyers-refund-themselves' and follow_up.get('heading') == "Refund on a buyer's behalf":
+            follow_paths['summary'] = (
+                'Fai can find an order and request a refund code when the event explicitly enables refunds. '
+                'The organiser enters the code privately in the Ticket Fairy dashboard or their own terminal; '
+                'do not share it with an external assistant.'
+            )
+            follow_paths['fai_prompt'] = (
+                'Find order <ORDER NUMBER> on <EVENT NAME> for <REASON>, show me the amount, and request '
+                'the refund code. I will enter the code privately in the Ticket Fairy dashboard or my own '
+                'terminal; do not ask me to share it with an external assistant.'
+            )
+        if slug == 'change-or-call-off-an-event' and follow_up.get('heading') == 'Let buyers refund themselves instead':
+            follow_paths['summary'] = (
+                'Fai can open the event to check its self-service refund setting. The Orders page shows '
+                'how many buyers used it. Change the setting only on a separate organiser request and approval.'
+            )
+            follow_paths['fai_prompt'] = (
+                'Open <EVENT NAME> and show whether self-service refunds are enabled. Do not change the setting '
+                'unless I separately request and approve it.'
+            )
+    return guide
+
+
 def guide_section(guide, write_tools):
+    guide = corrected_guide(guide)
     paths = guide.get('agent_paths') or {}
     summary = guide['summary']
     if guide.get('slug') == 'look-after-your-members':
@@ -294,10 +405,6 @@ def guide_section(guide, write_tools):
             summary = summary.replace('end, pause or refund a membership',
                                       'end or pause a membership, refund it only when its event explicitly enables refunds')
         if guide.get('slug') == 'refund-an-order':
-            summary = summary.replace(
-                ', and she can turn on dashboard refunds for the event when they are off',
-                '; refunds require the event to have explicitly enabled them',
-            )
             summary += (' Before requesting a refund code through any route, verify that the event explicitly '
                         'enables refunds; if disabled or unverifiable, do not request a code.')
         lines += ['', f"What an agent can do: {summary}"]

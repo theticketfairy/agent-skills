@@ -28,19 +28,23 @@ This skill covers on-sale day, repeating last year's event, and changing plans o
    - **Fai.** Fai is the assistant inside the organiser's dashboard. When a task is not on the
      command line, give the organiser the suggested prompt to paste into Fai.
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
-4. **Keep secrets out of the chat.** Codes, passwords and tokens that the organiser receives go
-   into the Ticket Fairy dashboard: the page that asks for them, or Fai there when the guide says
-   so. They never go into your conversation with the organiser.
+4. **Keep secrets out of the chat.** The organiser enters passwords, API keys, access tokens and
+   emailed verification or refund authorisation codes directly in the Ticket Fairy dashboard field
+   that asks for them or in their own terminal. An external assistant must not receive them,
+   including through a tool call or shell command.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
    approved brand, event and recipients, and only what the person's team role allows.
-6. **Organiser access does not authorise ticket payments.** A buyer uses a separate supported
-   checkout with their explicit approval, or pays in the browser. Bank, tax and payout details
-   stay in the organiser's own browser.
+6. **Organiser access does not authorise ticket payments.** Use a separate supported checkout or
+   the buyer's browser. Before payment, the buyer explicitly approves the exact tickets, quantity,
+   seller, final total and currency. Keep existing approval when those terms match; ask again when
+   a material term changes. Bank, tax and payout details stay in the organiser's own browser.
 7. **Recover the original result after an uncertain change.** Read the original order or operation
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
+
+Refunds are unavailable unless the event explicitly enables them. Check the event's setting before requesting a refund code and check again immediately before issuing a refund. If it is disabled or no applicable event can be verified, do not request a refund code or issue a refund. Never enable refunds as part of a refund request, even if a guide suggests it; change that setting only when the organiser separately requests and authorises it.
 
 ## Guides
 
@@ -53,7 +57,7 @@ This skill covers on-sale day, repeating last year's event, and changing plans o
 
 Slug `change-or-call-off-an-event`. Guide: https://www.ticketfairy.com/guides/change-or-call-off-an-event
 
-Choose between postponing, cancelling and refunding, tell ticket holders before they hear it anywhere else, and see what each choice means for their tickets and their money.
+Choose between postponing, cancelling and refunding, tell ticket holders before they hear it anywhere else, and see what each choice means for their tickets and their money. Before cancelling, verify that the event explicitly enables refunds: cancellation can initiate refund processing. If the setting is disabled or cannot be verified, do not cancel.
 
 For: Choosing between a new date, calling an event off and refunding buyers.
 
@@ -73,7 +77,7 @@ Prompt for Fai: "For <EVENT NAME>, tell me what its tickets have sold and whethe
 
 #### Then: Let buyers refund themselves instead
 
-What an agent can do: Fai can open the event so you can switch self-service refunds on, and the Orders page shows how many buyers used them.
+What an agent can do: Fai can open the event to check its self-service refund setting. The Orders page shows how many buyers used it. Change the setting only on a separate organiser request and approval.
 
 Command line:
 
@@ -81,7 +85,7 @@ Command line:
 
 CLI MCP tools that read: `select_event`, `get_event`.
 
-Prompt for Fai: "Open <EVENT NAME> so I can let buyers refund themselves"
+Prompt for Fai: "Open <EVENT NAME> and show whether self-service refunds are enabled. Do not change the setting unless I separately request and approve it."
 
 #### Then: Offer the ticket to another buyer
 

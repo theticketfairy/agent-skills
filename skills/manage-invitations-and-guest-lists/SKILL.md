@@ -28,16 +28,18 @@ This skill covers invitations, guest tickets, partner allocations and group book
    - **Fai.** Fai is the assistant inside the organiser's dashboard. When a task is not on the
      command line, give the organiser the suggested prompt to paste into Fai.
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
-4. **Keep secrets out of the chat.** Codes, passwords and tokens that the organiser receives go
-   into the Ticket Fairy dashboard: the page that asks for them, or Fai there when the guide says
-   so. They never go into your conversation with the organiser.
+4. **Keep secrets out of the chat.** The organiser enters passwords, API keys, access tokens and
+   emailed verification or refund authorisation codes directly in the Ticket Fairy dashboard field
+   that asks for them or in their own terminal. An external assistant must not receive them,
+   including through a tool call or shell command.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
    approved brand, event and recipients, and only what the person's team role allows.
-6. **Organiser access does not authorise ticket payments.** A buyer uses a separate supported
-   checkout with their explicit approval, or pays in the browser. Bank, tax and payout details
-   stay in the organiser's own browser.
+6. **Organiser access does not authorise ticket payments.** Use a separate supported checkout or
+   the buyer's browser. Before payment, the buyer explicitly approves the exact tickets, quantity,
+   seller, final total and currency. Keep existing approval when those terms match; ask again when
+   a material term changes. Bank, tax and payout details stay in the organiser's own browser.
 7. **Recover the original result after an uncertain change.** Read the original order or operation
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
@@ -130,21 +132,21 @@ Put your event page behind one or more shared passwords, test them and change a 
 
 For: Sharing a private event through one or more trusted groups.
 
-What an agent can do: Fai can add or remove event passwords and turn password protection on or off. She shows you the event and asks you to approve each change before she makes it. You can also complete the whole workflow in the dashboard.
+What an agent can do: Fai can open the event settings. Add or replace passwords yourself in the dashboard, test a replacement before removing the old one, and turn protection on only after a password is saved. Never share a password with an assistant.
 
-Prompt for Fai: "Find my event by name, add these event passwords: <PASSWORDS>, and turn on Password required to view event only after at least one password is saved. Show me the event and every password that will remain, then ask me to approve each change"
+Prompt for Fai: "Open the password settings for <EVENT NAME> so I can enter passwords privately in the dashboard. Do not ask me to share them in chat."
 
 #### Then: Replace a shared password
 
-What an agent can do: Fai can create the replacement and remove the old password after you have tested the new one. MCP and the CLI do not manage event passwords.
+What an agent can do: Open the event password settings and replace the password yourself in the dashboard. Test the new password before removing the old one; do not share either with an assistant.
 
-Prompt for Fai: "For <EVENT NAME>, create a replacement for the password <OLD PASSWORD>. Show me the new password before saving it, and do not remove the old one until I confirm that I have tested the replacement"
+Prompt for Fai: "Open the password settings for <EVENT NAME> so I can add and test a replacement privately. Do not ask for either password in chat or remove the old one before I test the replacement."
 
 #### Then: Review sales made with each password
 
-What an agent can do: Fai can show Sales by Password and explain the rows. MCP and the CLI do not provide this password report.
+What an agent can do: Open Sales by Password in the dashboard so the organiser can review the report privately. Do not disclose password values to an assistant.
 
-Prompt for Fai: "Show me Sales by Password for <EVENT NAME>. Compare sales and revenue for each password and explain what the report can and cannot identify"
+Prompt for Fai: "Open Sales by Password for <EVENT NAME> so I can review it privately. Do not show password values in chat."
 
 #### Then: Turn password protection off
 

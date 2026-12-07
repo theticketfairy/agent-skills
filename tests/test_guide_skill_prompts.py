@@ -93,12 +93,80 @@ class GuideSkillPromptTest(unittest.TestCase):
         self.assertIn('Do not request or resend a code', revoke)
         self.assertNotIn('verify', revoke)
 
+    def test_checkout_uses_exact_approved_terms_without_renewal_when_unchanged(self):
+        guidance = build.how_to_work('workflows')
+        for text in ('exact tickets, quantity', 'seller, final total and currency',
+                     'Keep existing approval when those terms match', 'ask again when'):
+            self.assertIn(text, guidance)
+
+    def test_cancellation_does_not_promise_automatic_refunds(self):
+        guide = {'title': 'Cancel an event', 'slug': 'cancel-an-event',
+                 'summary': 'Ticket Fairy support refunds every order.',
+                 'agent_paths': {'summary': 'Open the event.', 'fai_prompt': 'Your refund is on the way.'}}
+        result = build.guide_section(guide, set())
+        self.assertIn('Cancel the event only when it explicitly enables refunds', result)
+        self.assertIn('If the setting is disabled or cannot be verified, do not cancel', result)
+        self.assertIn('Do not promise a refund before it is confirmed', result)
+        self.assertNotIn('refunds every order', result)
+
+    def test_password_examples_direct_private_dashboard_entry(self):
+        guide = {'title': 'Protect', 'slug': 'password-protect-your-event', 'summary': 'Protect',
+                 'agent_paths': {'summary': 'Give passwords to Fai.', 'fai_prompt': '<PASSWORDS>'},
+                 'follow_ups': [{'heading': 'Replace a shared password',
+                                 'agent_paths': {'summary': 'Give old password to Fai.',
+                                                 'fai_prompt': '<OLD PASSWORD>'}},
+                                {'heading': 'Review sales made with each password',
+                                 'agent_paths': {'summary': 'Show password values.',
+                                                 'fai_prompt': 'Compare passwords.'}}]}
+        result = build.guide_section(guide, set())
+        self.assertIn('enter passwords privately in the dashboard', result)
+        self.assertIn('do not share either with an assistant', result)
+        self.assertNotIn('<PASSWORDS>', result)
+        self.assertNotIn('<OLD PASSWORD>', result)
+        self.assertIn('Do not show password values in chat', result)
+        self.assertNotIn('Compare passwords.', result)
+
+    def test_invitation_verification_code_is_entered_privately(self):
+        guide = {'title': 'Home', 'slug': 'find-your-way-around-the-dashboard-home', 'summary': 'Home',
+                 'follow_ups': [{'heading': 'Accept or decline an invitation',
+                                 'agent_paths': {'summary': 'Give Fai the code.',
+                                                 'fai_prompt': 'Show me the invitations waiting for me'}}]}
+        result = build.guide_section(guide, set())
+        self.assertIn('enter the emailed verification code yourself', result)
+        self.assertIn('do not share the code with an assistant', result)
+        self.assertIn('Show me the invitations waiting for me', result)
+        self.assertNotIn('Give Fai the code.', result)
+
+    def test_cancellation_workflow_requires_refunds_enabled_without_blocking_reads(self):
+        guide = {'title': 'Change', 'slug': 'change-or-call-off-an-event', 'summary': 'Review plans',
+                 'agent_paths': {'summary': 'Read the event.', 'fai_prompt': 'Show the event.'}}
+        result = build.guide_section(guide, set())
+        self.assertIn('Before cancelling, verify that the event explicitly enables refunds', result)
+        self.assertIn('If the setting is disabled or cannot be verified, do not cancel', result)
+        self.assertIn('Prompt for Fai: "Show the event."', result)
+
+    def test_refund_code_stays_with_organiser_and_self_service_is_not_turned_on_implicitly(self):
+        guide = {'title': 'Refund', 'slug': 'refund-an-order', 'summary': 'Refund',
+                 'agent_paths': {'summary': 'Give me the code.', 'fai_prompt': 'Give me the code.',
+                                 'cli': {'commands': [{'does': 'Use code', 'run': 'ticketfairy order refund <ORDER_HASH> --code <CODE>'}]}}}
+        result = build.guide_section(guide, {'refund_order'})
+        self.assertIn('organiser enters the code privately', result)
+        self.assertIn('external assistant must not receive the code', result)
+        self.assertIn('In your own terminal, enter the code privately', result)
+        self.assertNotIn('Give me the code.', result)
+        workflow = {'slug': 'change-or-call-off-an-event', 'title': 'Change', 'summary': 'Change',
+                    'follow_ups': [{'heading': 'Let buyers refund themselves instead',
+                                    'agent_paths': {'summary': 'Turn it on.', 'fai_prompt': 'Turn it on.'}}]}
+        result = build.guide_section(workflow, set())
+        self.assertIn('Do not change the setting unless I separately request and approve it', result)
+        self.assertNotIn('Turn it on.', result)
+
     def test_refund_guide_does_not_suggest_enabling_refunds_to_process_one(self):
         guide = {'title': 'Refund an order', 'slug': 'refund-an-order', 'summary': 'Refund',
                  'agent_paths': {'summary': 'Fai shows the order, and she can turn on dashboard refunds for the event when they are off.'}}
         result = build.guide_section(guide, set())
         self.assertNotIn('turn on dashboard refunds', result)
-        self.assertIn('event to have explicitly enabled them', result)
+        self.assertIn('event explicitly enables refunds', result)
 
 
 if __name__ == '__main__':

@@ -28,19 +28,23 @@ This skill covers ticket types, release tiers, multi-day and timed entry, seatin
    - **Fai.** Fai is the assistant inside the organiser's dashboard. When a task is not on the
      command line, give the organiser the suggested prompt to paste into Fai.
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
-4. **Keep secrets out of the chat.** Codes, passwords and tokens that the organiser receives go
-   into the Ticket Fairy dashboard: the page that asks for them, or Fai there when the guide says
-   so. They never go into your conversation with the organiser.
+4. **Keep secrets out of the chat.** The organiser enters passwords, API keys, access tokens and
+   emailed verification or refund authorisation codes directly in the Ticket Fairy dashboard field
+   that asks for them or in their own terminal. An external assistant must not receive them,
+   including through a tool call or shell command.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
    approved brand, event and recipients, and only what the person's team role allows.
-6. **Organiser access does not authorise ticket payments.** A buyer uses a separate supported
-   checkout with their explicit approval, or pays in the browser. Bank, tax and payout details
-   stay in the organiser's own browser.
+6. **Organiser access does not authorise ticket payments.** Use a separate supported checkout or
+   the buyer's browser. Before payment, the buyer explicitly approves the exact tickets, quantity,
+   seller, final total and currency. Keep existing approval when those terms match; ask again when
+   a material term changes. Bank, tax and payout details stay in the organiser's own browser.
 7. **Recover the original result after an uncertain change.** Read the original order or operation
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
+
+Refunds are unavailable unless the event explicitly enables them. Check the event's setting before requesting a refund code and check again immediately before issuing a refund. If it is disabled or no applicable event can be verified, do not request a refund code or issue a refund. Never enable refunds as part of a refund request, even if a guide suggests it; change that setting only when the organiser separately requests and authorises it.
 
 ## Guides
 
@@ -156,7 +160,7 @@ Prompt for Fai: "Open pending order <ORDER NUMBER> for <EVENT NAME>. Show me the
 
 Slug `cancel-an-event`. Guide: https://www.ticketfairy.com/guides/cancel-an-event
 
-Mark the event cancelled so Ticket Fairy support refunds every order, and tell ticket holders yourself before the refund emails reach them.
+Cancel the event only when it explicitly enables refunds: cancellation can initiate refund processing. If the setting is disabled or cannot be verified, do not cancel. Tell ticket holders and check each order before promising a refund.
 
 For: Ending an event after you have already sold tickets.
 
@@ -168,7 +172,7 @@ Command line:
 
 CLI MCP tools that read: `select_event`, `get_event`.
 
-Prompt for Fai: "Open Event Details for <EVENT NAME>, tell me how many orders it has, and draft an email telling ticket holders it is cancelled and their refund is on the way"
+Prompt for Fai: "Open Event Details for <EVENT NAME>, tell me how many orders it has, and draft an email telling ticket holders it is cancelled. Do not promise a refund before it is confirmed."
 
 #### Then: Check the refunds have gone out
 

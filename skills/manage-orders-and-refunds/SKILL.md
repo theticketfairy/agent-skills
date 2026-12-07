@@ -28,16 +28,18 @@ This skill covers checkout questions, order approval, refunds, transfers, waitin
    - **Fai.** Fai is the assistant inside the organiser's dashboard. When a task is not on the
      command line, give the organiser the suggested prompt to paste into Fai.
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
-4. **Keep secrets out of the chat.** Codes, passwords and tokens that the organiser receives go
-   into the Ticket Fairy dashboard: the page that asks for them, or Fai there when the guide says
-   so. They never go into your conversation with the organiser.
+4. **Keep secrets out of the chat.** The organiser enters passwords, API keys, access tokens and
+   emailed verification or refund authorisation codes directly in the Ticket Fairy dashboard field
+   that asks for them or in their own terminal. An external assistant must not receive them,
+   including through a tool call or shell command.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
    approved brand, event and recipients, and only what the person's team role allows.
-6. **Organiser access does not authorise ticket payments.** A buyer uses a separate supported
-   checkout with their explicit approval, or pays in the browser. Bank, tax and payout details
-   stay in the organiser's own browser.
+6. **Organiser access does not authorise ticket payments.** Use a separate supported checkout or
+   the buyer's browser. Before payment, the buyer explicitly approves the exact tickets, quantity,
+   seller, final total and currency. Keep existing approval when those terms match; ask again when
+   a material term changes. Bank, tax and payout details stay in the organiser's own browser.
 7. **Recover the original result after an uncertain change.** Read the original order or operation
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
@@ -319,9 +321,9 @@ Prompt for Fai: "What state is the ticket on order <ORDER NUMBER> in"
 
 #### Then: Refund on a buyer's behalf
 
-What an agent can do: Fai can refund an order for you in two steps: she asks for a code, which reaches your email address, and you give it to her with your approval before anything is refunded. Refunds require the event to have explicitly enabled them.
+What an agent can do: Fai can find an order and request a refund code when the event explicitly enables refunds. The organiser enters the code privately in the Ticket Fairy dashboard or their own terminal; do not share it with an external assistant. Refunds require the event to have explicitly enabled them.
 
-Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Check the setting again immediately before issuing any refund; if it is disabled or cannot be verified, do not refund. Other authorised actions may proceed. Refund order <ORDER NUMBER> on <EVENT NAME> for <REASON>, and send me the code first"
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Check the setting again immediately before issuing any refund; if it is disabled or cannot be verified, do not refund. Other authorised actions may proceed. Find order <ORDER NUMBER> on <EVENT NAME> for <REASON>, show me the amount, and request the refund code. I will enter the code privately in the Ticket Fairy dashboard or my own terminal; do not ask me to share it with an external assistant."
 
 ### Let buyers resell their tickets at face value
 
@@ -434,18 +436,18 @@ Return the face value of a paid order to the buyer's card from the Orders page, 
 
 For: Returning a buyer's money for an order they no longer want.
 
-What an agent can do: Fai can request the authorisation code for an order and, once you give her the code from your email, refund it. She shows you the order and the amount and asks you to approve before any money moves; refunds require the event to have explicitly enabled them. Your own AI assistant can do the same over the MCP server, where each refund also waits for your approval in your MCP client. Before requesting a refund code through any route, verify that the event explicitly enables refunds; if disabled or unverifiable, do not request a code.
+What an agent can do: Fai can find the order, show the buyer and amount, and request a refund authorisation code when the event explicitly enables refunds. The organiser enters the code privately in the Ticket Fairy dashboard or their own terminal. MCP exposes refund tools, but an external assistant must not receive the code, including in a tool call. Before requesting a refund code through any route, verify that the event explicitly enables refunds; if disabled or unverifiable, do not request a code.
 
 Command line:
 
 - Email yourself the authorisation code for an order without refunding it: `ticketfairy order refund <ORDER_HASH> --request-code-only`
-- Refund the order with the code from your email: `ticketfairy order refund <ORDER_HASH> --code <CODE>`
+- In your own terminal, enter the code privately to refund the order: `ticketfairy order refund <ORDER_HASH> --code <CODE>`
 
 CLI MCP tools that read: `select_event`, `get_order`.
 
 CLI MCP tools that make changes (not available with `--read-only`): `request_refund_code`, `refund_order`.
 
-Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Check the setting again immediately before issuing any refund; if it is disabled or cannot be verified, do not refund. Other authorised actions may proceed. Find order <ORDER NUMBER> on <EVENT NAME>, show me the buyer, the tickets and the amount that would be refunded, then request the refund authorisation code and wait for me to give you the code before refunding"
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Check the setting again immediately before issuing any refund; if it is disabled or cannot be verified, do not refund. Other authorised actions may proceed. Find order <ORDER NUMBER> on <EVENT NAME>, show me the buyer, tickets and amount, and request the refund authorisation code. I will enter the code privately in the Ticket Fairy dashboard or my own terminal; do not ask me to share it with an external assistant."
 
 #### Then: Resend or cancel a code you have not used
 
