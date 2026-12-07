@@ -65,6 +65,23 @@ class GuideSkillPromptTest(unittest.TestCase):
         self.assertIn('end or pause a membership, refund it only when its event explicitly enables refunds', result)
         self.assertNotIn('pause or refund a membership only when', result)
 
+    def test_refund_code_issuance_requires_enablement_but_revocation_does_not(self):
+        guide = {
+            'title': 'Refund an order', 'slug': 'refund-an-order', 'summary': 'Refund',
+            'agent_paths': {'summary': 'Fai can request a code.',
+                            'cli': {'commands': [{'does': 'Request a code', 'run': 'ticketfairy order refund --request-code-only'}]},
+                            'mcp_tools': ['request_refund_code']},
+            'follow_ups': [{'heading': 'Resend or cancel a code you have not used',
+                            'agent_paths': {'summary': 'Fai can resend or revoke a code.',
+                                            'fai_prompt': 'Revoke the refund code'}}],
+        }
+        result = build.guide_section(guide, {'request_refund_code'})
+        self.assertIn('Before requesting a refund code through any route, verify that the event explicitly enables refunds', result)
+        self.assertIn('Before requesting or resending a code, verify that the event explicitly enables refunds', result)
+        self.assertIn('if disabled or unverifiable, do not request or resend it', result)
+        self.assertIn('Revoking a code remains available when refunds are disabled or the setting cannot be verified', result)
+        self.assertIn('Prompt for Fai: "Revoke the refund code"', result)
+
     def test_refund_guide_does_not_suggest_enabling_refunds_to_process_one(self):
         guide = {'title': 'Refund an order', 'slug': 'refund-an-order', 'summary': 'Refund',
                  'agent_paths': {'summary': 'Fai shows the order, and she can turn on dashboard refunds for the event when they are off.'}}

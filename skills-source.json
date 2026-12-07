@@ -42,7 +42,7 @@
       "skill_family_metadata_platform_commit": "1182c58a41f03f8fa0fb29aafd285664077ee98b",
       "combined_export_sha256": "d96ad5fc044cf89d7ddaeaa81071707816cb9218850be9034981866be1754797",
       "cli_commit": "816be8078e14d543043baca03e940ba330fab726",
-      "generated_skill_sha256": "1b8e9396e381244db72c895abaa4834111cb0a0d9b2de2a62b83bca276774cfe",
+      "generated_skill_sha256": "60bfad1f2407d19b885cf176b5f3bf97603563f6c16269688da2d8d68c2a1d17",
       "notes": "The previous guide snapshot reproduces the existing skill; this refresh changes only refund guidance. Current family metadata and CLI mutation-tool inventory were used for the build."
     }
   },

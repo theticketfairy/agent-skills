@@ -298,6 +298,8 @@ def guide_section(guide, write_tools):
                 ', and she can turn on dashboard refunds for the event when they are off',
                 '; refunds require the event to have explicitly enabled them',
             )
+            summary += (' Before requesting a refund code through any route, verify that the event explicitly '
+                        'enables refunds; if disabled or unverifiable, do not request a code.')
         lines += ['', f"What an agent can do: {summary}"]
     else:
         lines += ['', 'What an agent can do: no agent route is recorded for this guide. Send the organiser '
@@ -311,6 +313,12 @@ def guide_section(guide, write_tools):
         follow_up_summary = follow_up_paths['summary']
         if follow_up['heading'] in ('Refund a payment', "Refund on a buyer's behalf"):
             follow_up_summary += ' Refunds require the event to have explicitly enabled them.'
+        if guide.get('slug') == 'refund-an-order' and follow_up['heading'] == 'Resend or cancel a code you have not used':
+            follow_up_summary += (
+                ' Before requesting or resending a code, verify that the event explicitly enables refunds; '
+                'if disabled or unverifiable, do not request or resend it. Revoking a code remains available '
+                'when refunds are disabled or the setting cannot be verified.'
+            )
         lines += ['', f"#### Then: {follow_up['heading']}", '', f"What an agent can do: {follow_up_summary}"]
         lines += route_lines(follow_up_paths, write_tools, guide, follow_up['heading'])
     return '\n'.join(lines)
