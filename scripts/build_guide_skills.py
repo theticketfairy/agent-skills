@@ -247,8 +247,9 @@ MEMBERSHIP_EXAMPLE_PROMPTS = frozenset({'Change the <TIER NAME> tier of <BRAND N
 
 REFUND_GUIDANCE = (
     "Refunds are unavailable unless the event explicitly enables them. Check the event's "
-    "setting before requesting a refund code or refunding; if it is not enabled or no applicable "
-    "event can be verified, do not refund. Never enable refunds as part of a refund request; "
+    "setting before requesting a refund code and check again immediately before issuing a refund. "
+    "If it is disabled or no applicable event can be verified, do not request a refund code or "
+    "issue a refund. Never enable refunds as part of a refund request, even if a guide suggests it; "
     "change that setting only when the organiser separately requests and authorises it."
 )
 
@@ -342,7 +343,8 @@ def route_lines(paths, write_tools, guide, task_title):
                 guide.get('slug') == 'let-buyers-refund-themselves' and task_title == "Refund on a buyer's behalf"):
             prompt = ('If the request includes a refund, first verify that the event explicitly enables refunds. '
                       'If it does not, or the setting cannot be verified, do not request a code, refund, or change '
-                      'the setting. Other authorised actions may proceed. ' + prompt)
+                      'the setting. Check the setting again immediately before issuing any refund; if it is '
+                      'disabled or cannot be verified, do not refund. Other authorised actions may proceed. ' + prompt)
         lines += ['', f'Prompt for Fai: "{prompt}"']
     return lines
 

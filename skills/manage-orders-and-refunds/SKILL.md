@@ -42,7 +42,7 @@ This skill covers checkout questions, order approval, refunds, transfers, waitin
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
 
-Refunds are unavailable unless the event explicitly enables them. Check the event's setting before requesting a refund code or refunding; if it is not enabled or no applicable event can be verified, do not refund. Never enable refunds as part of a refund request; change that setting only when the organiser separately requests and authorises it.
+Refunds are unavailable unless the event explicitly enables them. Check the event's setting before requesting a refund code and check again immediately before issuing a refund. If it is disabled or no applicable event can be verified, do not request a refund code or issue a refund. Never enable refunds as part of a refund request, even if a guide suggests it; change that setting only when the organiser separately requests and authorises it.
 
 ## Guides
 
@@ -321,7 +321,7 @@ Prompt for Fai: "What state is the ticket on order <ORDER NUMBER> in"
 
 What an agent can do: Fai can refund an order for you in two steps: she asks for a code, which reaches your email address, and you give it to her with your approval before anything is refunded. Refunds require the event to have explicitly enabled them.
 
-Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. Refund order <ORDER NUMBER> on <EVENT NAME> for <REASON>, and send me the code first"
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Check the setting again immediately before issuing any refund; if it is disabled or cannot be verified, do not refund. Other authorised actions may proceed. Refund order <ORDER NUMBER> on <EVENT NAME> for <REASON>, and send me the code first"
 
 ### Let buyers resell their tickets at face value
 
@@ -445,7 +445,7 @@ CLI MCP tools that read: `select_event`, `get_order`.
 
 CLI MCP tools that make changes (not available with `--read-only`): `request_refund_code`, `refund_order`.
 
-Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. Find order <ORDER NUMBER> on <EVENT NAME>, show me the buyer, the tickets and the amount that would be refunded, then request the refund authorisation code and wait for me to give you the code before refunding"
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Check the setting again immediately before issuing any refund; if it is disabled or cannot be verified, do not refund. Other authorised actions may proceed. Find order <ORDER NUMBER> on <EVENT NAME>, show me the buyer, the tickets and the amount that would be refunded, then request the refund authorisation code and wait for me to give you the code before refunding"
 
 #### Then: Resend or cancel a code you have not used
 

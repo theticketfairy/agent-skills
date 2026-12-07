@@ -26,6 +26,7 @@ class GuideSkillPromptTest(unittest.TestCase):
         result = '\n'.join(build.route_lines({'fai_prompt': old}, set(), guide, 'Refund a payment'))
         self.assertIn('event explicitly enables refunds', result)
         self.assertIn('or change the setting', result)
+        self.assertIn('again immediately before issuing any refund', result)
         general = '\n'.join(build.route_lines({'fai_prompt': old}, set(), guide, guide['title']))
         self.assertIn('event explicitly enables refunds', general)
         self.assertIn('or change the setting', general)
@@ -51,6 +52,9 @@ class GuideSkillPromptTest(unittest.TestCase):
             text = build.how_to_work(family)
             self.assertIn('unless the event explicitly enables them', text)
             self.assertIn('Never enable refunds as part of a refund request', text)
+            self.assertIn('do not request a refund code or issue a refund', text)
+            self.assertIn('check again immediately before issuing a refund', text)
+            self.assertIn('even if a guide suggests it', text)
         self.assertEqual(build.HOW_TO_WORK, build.how_to_work('another'))
 
     def test_membership_refund_setting_does_not_restrict_cancellation_or_pause(self):
