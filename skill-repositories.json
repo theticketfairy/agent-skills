@@ -43,13 +43,14 @@
   },
   "event-marketing-skills": {
     "title": "Ticket Fairy event marketing skills",
-    "description": "Promote events with buyer messaging, discounts, referrals, advertising measurement and social media.",
+    "description": "Promote events and memberships with buyer messaging, discounts, referrals, advertising measurement and social media.",
     "skills": [
       "email-and-market-to-buyers",
       "run-promotions-and-discounts",
       "grow-sales-with-referrals",
       "track-advertising-campaigns",
-      "run-event-social-media"
+      "run-event-social-media",
+      "run-fan-memberships"
     ]
   },
   "developer-integration-skills": {

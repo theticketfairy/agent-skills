@@ -105,6 +105,13 @@ FAMILIES = {
         'Use when an organiser asks about their Vault balance, cards, transfers or funding.',
         'the Vault account, cards, transfers, invoices and working capital',
     ),
+    'memberships': (
+        'run-fan-memberships',
+        'Run fan memberships',
+        'Sell Ticket Fairy memberships: monthly and yearly tiers, perks, member entry with a membership card, '
+        'offers, free trials, gifts, member referrals and member care. Use when an organiser wants recurring income from their fans.',
+        'tiers and perks, membership card entry, offers, trials and gifts, member referrals and looking after members',
+    ),
     'door-and-checkin': (
         'run-door-check-in',
         'Run door check-in',
@@ -214,38 +221,101 @@ HOW_TO_WORK = """## How to work
 """
 
 
+# These guide examples include sample prices or omit the specific follow-up task.
+# Adapt only these known examples; newer authored prompts pass through unchanged.
+MEMBERSHIP_EXAMPLE_PROMPTS = frozenset({'Change the <TIER NAME> tier of <BRAND NAME> memberships as I describe, show me the tier with the '
+           'change, and ask me before you save it: <THE CHANGE>',
+           'Create a founder offer for <BRAND NAME> with 20% off the Inner Circle tier for as long as '
+           'members stay, for the first 100 members, and show it to me before you save it',
+           'Find the member <MEMBER EMAIL> in <BRAND NAME> memberships and show me their tier, status, next '
+           'payment and the events they came to',
+           'For the member <MEMBER EMAIL> in <BRAND NAME> memberships, show me their membership and the '
+           'change you would make, then ask me before you make it',
+           'Give the Inner Circle tier of <BRAND NAME> free entry to every event, two visits a month and one '
+           'guest per visit, and show me the change before you save it',
+           'Give the Inner Circle tier of <BRAND NAME> memberships early entry 30 minutes before doors open '
+           'and one free drink at every event, and show me the tier before you save it',
+           'Make the <TICKET TYPE NAME> ticket type on <EVENT NAME> members-only for the <TIER NAME> tier of '
+           '<BRAND NAME> memberships, and show me the change before you save it',
+           'Set up memberships for <BRAND NAME> with a Supporter tier at 5 a month and an Inner Circle tier '
+           'at 15 a month or 150 a year with free entry to every event, and show me both tiers before you '
+           'save them',
+           "Switch on the members' early access email for every event of <BRAND NAME>, 24 hours before sales "
+           'open, and show me the message and when it goes out before you switch it on',
+           'Turn on member referrals for <BRAND NAME> with one free month for each friend who joins and '
+           'pays, and show me the settings before you save them'})
+
+REFUND_GUIDANCE = (
+    "Refunds are unavailable unless the event explicitly enables them. Check the event's "
+    "setting before requesting a refund code or refunding; if it is not enabled or no applicable "
+    "event can be verified, do not refund. Never enable refunds as part of a refund request; "
+    "change that setting only when the organiser separately requests and authorises it."
+)
+
+
+def how_to_work(family):
+    if family not in ('memberships', 'checkout-and-orders'):
+        return HOW_TO_WORK
+    guidance = HOW_TO_WORK + "\n" + REFUND_GUIDANCE + "\n"
+    if family == 'memberships':
+        guidance += (
+            "\nWhen suggesting a Fai prompt, replace placeholders with the organiser's actual request, "
+            "supplied details and existing approval or draft-only scope. Omit optional details they "
+            "did not supply and ask only for required missing details. Never invent terms or paste "
+            "a placeholder as a completed request.\n"
+            "\nIf the organiser MCP is connected, inspect its available tools and use them for the "
+            "task when access allows. The hosted server does not offer refunds or deletions.\n"
+        )
+    return guidance
+
+
 def bullet_list(items):
     return '\n'.join(f'- {item}' for item in items)
 
 
 def guide_section(guide, write_tools):
     paths = guide.get('agent_paths') or {}
+    summary = guide['summary']
+    if guide.get('slug') == 'look-after-your-members':
+        summary = summary.replace('refund a payment', 'refund a payment when its event explicitly enables refunds')
     lines = [
         f"### {guide['title']}",
         '',
         f"Slug `{guide['slug']}`. Guide: {GUIDES_URL}{guide['slug']}",
         '',
-        guide['summary'],
+        summary,
     ]
     if guide.get('audience'):
         lines += ['', f"For: {guide['audience']}."]
     if paths.get('summary'):
-        lines += ['', f"What an agent can do: {paths['summary']}"]
+        summary = paths['summary']
+        if guide.get('slug') == 'look-after-your-members':
+            summary = summary.replace('end, pause or refund a membership',
+                                      'end or pause a membership, refund it only when its event explicitly enables refunds')
+        if guide.get('slug') == 'refund-an-order':
+            summary = summary.replace(
+                ', and she can turn on dashboard refunds for the event when they are off',
+                '; refunds require the event to have explicitly enabled them',
+            )
+        lines += ['', f"What an agent can do: {summary}"]
     else:
         lines += ['', 'What an agent can do: no agent route is recorded for this guide. Send the organiser '
                   'the guide link and walk them through the steps in the dashboard.']
-    lines += route_lines(paths, write_tools)
+    lines += route_lines(paths, write_tools, guide, guide['title'])
     # A follow-up is a task after the main steps, such as switching a promotion off.
     for follow_up in guide.get('follow_ups') or []:
         follow_up_paths = follow_up.get('agent_paths') or {}
         if not follow_up.get('heading') or not follow_up_paths.get('summary'):
             continue
-        lines += ['', f"#### Then: {follow_up['heading']}", '', f"What an agent can do: {follow_up_paths['summary']}"]
-        lines += route_lines(follow_up_paths, write_tools)
+        follow_up_summary = follow_up_paths['summary']
+        if follow_up['heading'] in ('Refund a payment', "Refund on a buyer's behalf"):
+            follow_up_summary += ' Refunds require the event to have explicitly enabled them.'
+        lines += ['', f"#### Then: {follow_up['heading']}", '', f"What an agent can do: {follow_up_summary}"]
+        lines += route_lines(follow_up_paths, write_tools, guide, follow_up['heading'])
     return '\n'.join(lines)
 
 
-def route_lines(paths, write_tools):
+def route_lines(paths, write_tools, guide, task_title):
     """The command-line commands, CLI MCP tools and Fai prompt an agent path records."""
     lines = []
     commands = (paths.get('cli') or {}).get('commands') or []
@@ -261,7 +331,18 @@ def route_lines(paths, write_tools):
         lines += ['', 'CLI MCP tools that make changes (not available with `--read-only`): '
                   + ', '.join(f'`{tool}`' for tool in writes) + '.']
     if paths.get('fai_prompt'):
-        lines += ['', f"Prompt for Fai: \"{paths['fai_prompt']}\""]
+        prompt = paths['fai_prompt']
+        if guide.get('family') == 'memberships' and prompt in MEMBERSHIP_EXAMPLE_PROMPTS:
+            prompt = (f"For <BRAND NAME> memberships, help me with this task: {task_title}. "
+                      "My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. "
+                      "Respect the approval or draft-only scope I already gave; ask only for required "
+                      "details I have not provided.")
+        if (guide.get('slug') == 'look-after-your-members' and task_title == 'Refund a payment') or (
+                guide.get('slug') == 'refund-an-order' and task_title == guide.get('title')) or (
+                guide.get('slug') == 'let-buyers-refund-themselves' and task_title == "Refund on a buyer's behalf"):
+            prompt = ('First verify that the event explicitly enables refunds. If it does not, or the setting '
+                      'cannot be verified, do not request a code or refund and do not change the setting. ' + prompt)
+        lines += ['', f'Prompt for Fai: "{prompt}"']
     return lines
 
 
@@ -280,7 +361,7 @@ description: {json.dumps(description, ensure_ascii=False)}
 
 This skill covers {covers} on Ticket Fairy. It lists the {len(guides)} published guides for this area and what an agent can do for each one.
 
-{HOW_TO_WORK}
+{how_to_work(family)}
 ## Guides
 
 {index}

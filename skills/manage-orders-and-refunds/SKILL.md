@@ -42,6 +42,8 @@ This skill covers checkout questions, order approval, refunds, transfers, waitin
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
 
+Refunds are unavailable unless the event explicitly enables them. Check the event's setting before requesting a refund code or refunding; if it is not enabled or no applicable event can be verified, do not refund. Never enable refunds as part of a refund request; change that setting only when the organiser separately requests and authorises it.
+
 ## Guides
 
 - [Add custom questions to your event checkout](#add-custom-questions-to-your-event-checkout)
@@ -317,9 +319,9 @@ Prompt for Fai: "What state is the ticket on order <ORDER NUMBER> in"
 
 #### Then: Refund on a buyer's behalf
 
-What an agent can do: Fai can refund an order for you in two steps: she asks for a code, which reaches your email address, and you give it to her with your approval before anything is refunded.
+What an agent can do: Fai can refund an order for you in two steps: she asks for a code, which reaches your email address, and you give it to her with your approval before anything is refunded. Refunds require the event to have explicitly enabled them.
 
-Prompt for Fai: "Refund order <ORDER NUMBER> on <EVENT NAME> for <REASON>, and send me the code first"
+Prompt for Fai: "First verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code or refund and do not change the setting. Refund order <ORDER NUMBER> on <EVENT NAME> for <REASON>, and send me the code first"
 
 ### Let buyers resell their tickets at face value
 
@@ -432,7 +434,7 @@ Return the face value of a paid order to the buyer's card from the Orders page, 
 
 For: Returning a buyer's money for an order they no longer want.
 
-What an agent can do: Fai can request the authorisation code for an order and, once you give her the code from your email, refund it. She shows you the order and the amount and asks you to approve before any money moves, and she can turn on dashboard refunds for the event when they are off. Your own AI assistant can do the same over the MCP server, where each refund also waits for your approval in your MCP client.
+What an agent can do: Fai can request the authorisation code for an order and, once you give her the code from your email, refund it. She shows you the order and the amount and asks you to approve before any money moves; refunds require the event to have explicitly enabled them. Your own AI assistant can do the same over the MCP server, where each refund also waits for your approval in your MCP client.
 
 Command line:
 
@@ -443,7 +445,7 @@ CLI MCP tools that read: `select_event`, `get_order`.
 
 CLI MCP tools that make changes (not available with `--read-only`): `request_refund_code`, `refund_order`.
 
-Prompt for Fai: "Find order <ORDER NUMBER> on <EVENT NAME>, show me the buyer, the tickets and the amount that would be refunded, then request the refund authorisation code and wait for me to give you the code before refunding"
+Prompt for Fai: "First verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code or refund and do not change the setting. Find order <ORDER NUMBER> on <EVENT NAME>, show me the buyer, the tickets and the amount that would be refunded, then request the refund authorisation code and wait for me to give you the code before refunding"
 
 #### Then: Resend or cancel a code you have not used
 

@@ -7,10 +7,10 @@
   "cli_commit": "4cd7a2cf3f0059196ae5314f8d3b1f19074b194b",
   "cli_version": "0.1.4",
   "public_index": "https://www.ticketfairy.com/.well-known/agent-skills/index.json",
-  "public_index_sha256": "ebd4297e61cde2e34158fd40d3f8ad50cba0091f45ee27e4f981cfbf0420736e",
-  "published_skill_count": 34,
+  "public_index_sha256": "5866ec942f0e1bdead0ad626b66a62dd6ad3cd99fda4bac1f17a87ac08c122d5",
+  "published_skill_count": 35,
   "preserved_existing_skill_names": 26,
-  "added_names": "Eight specialist names already advertised in the published skill index; no aliases or new API capabilities.",
+  "added_names": "Eight specialist names in the 2026-10-23 refresh; run-fan-memberships was added from the live public index on 2026-12-07.",
   "refreshed_entry_skills": [
     "find-event-tickets",
     "start-organising-events"
@@ -23,5 +23,29 @@
       "retrieved_on": "2026-10-23",
       "sha256": "251696faf6eaa8265d2d3a705800b52318eeaab5e0be356a23506b3d605ab44b"
     }
-  }
+  },
+  "additional_skill_sources": {
+    "run-fan-memberships": {
+      "source_url": "https://www.ticketfairy.com/.well-known/agent-skills/run-fan-memberships/SKILL.md",
+      "retrieved_on": "2026-12-07",
+      "public_index_sha256": "5866ec942f0e1bdead0ad626b66a62dd6ad3cd99fda4bac1f17a87ac08c122d5",
+      "platform_commit": "1182c58a41f03f8fa0fb29aafd285664077ee98b",
+      "guide_export_sha256": "08f8f5853b12f010d09272afc15340f56bf99470f0c309d2148c77342dfcf236",
+      "cli_commit": "816be8078e14d543043baca03e940ba330fab726",
+      "published_skill_sha256": "4d845c592e4f3f9faadfbb550c256f2daaad715d5bdf4e829c5a92b033d55d52",
+      "generated_skill_sha256": "82e8979266548420a222f32344c88f868256c5d5b47491e512c28e49f3b771f4",
+      "notes": "Generated using the six membership guides at platform_commit and this repository template; prompt examples are adapted to the organiser's actual request. Public index and published skill hashes record live discovery evidence."
+    },
+    "manage-orders-and-refunds": {
+      "platform_commit": "f99f6653b9b7542acc1f8972067e2d7aa8006290",
+      "guide_export_sha256": "d588d704a2f39495458dff8088590ca2ec6fff24f5c43ee16b1e7b9e3e9ab4b0",
+      "skill_family_metadata_platform_commit": "1182c58a41f03f8fa0fb29aafd285664077ee98b",
+      "combined_export_sha256": "d96ad5fc044cf89d7ddaeaa81071707816cb9218850be9034981866be1754797",
+      "cli_commit": "816be8078e14d543043baca03e940ba330fab726",
+      "generated_skill_sha256": "d0d2a10a9f96bd48141c309cbe1bee582d6b40de1e8386ca986342597e343b3d",
+      "notes": "The previous guide snapshot reproduces the existing skill; this refresh changes only refund guidance. Current family metadata and CLI mutation-tool inventory were used for the build."
+    }
+  },
+  "initial_public_index_sha256": "ebd4297e61cde2e34158fd40d3f8ad50cba0091f45ee27e4f981cfbf0420736e",
+  "public_index_retrieved_on": "2026-12-07"
 }
