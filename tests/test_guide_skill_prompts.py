@@ -80,7 +80,18 @@ class GuideSkillPromptTest(unittest.TestCase):
         self.assertIn('Before requesting or resending a code, verify that the event explicitly enables refunds', result)
         self.assertIn('if disabled or unverifiable, do not request or resend it', result)
         self.assertIn('Revoking a code remains available when refunds are disabled or the setting cannot be verified', result)
-        self.assertIn('Prompt for Fai: "Revoke the refund code"', result)
+        self.assertIn('ask whether to resend or revoke before choosing a prompt', result)
+        self.assertIn('Prompt for Fai to resend:', result)
+        self.assertIn('Prompt for Fai to revoke:', result)
+        resend = next(line for line in result.splitlines() if line.startswith('Prompt for Fai to resend:'))
+        revoke = next(line for line in result.splitlines() if line.startswith('Prompt for Fai to revoke:'))
+        self.assertIn('first verify that the event explicitly enables refunds', resend)
+        self.assertIn('If it does, resend the refund authorisation code', resend)
+        self.assertIn('do not request or resend a code or change the setting', resend)
+        self.assertIn('Do not revoke the code', resend)
+        self.assertIn('Revoke the refund authorisation code', revoke)
+        self.assertIn('Do not request or resend a code', revoke)
+        self.assertNotIn('verify', revoke)
 
     def test_refund_guide_does_not_suggest_enabling_refunds_to_process_one(self):
         guide = {'title': 'Refund an order', 'slug': 'refund-an-order', 'summary': 'Refund',

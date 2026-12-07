@@ -449,9 +449,11 @@ Prompt for Fai: "If the request includes a refund, first verify that the event e
 
 #### Then: Resend or cancel a code you have not used
 
-What an agent can do: Fai can resend or revoke the code for an order. The CLI requests a fresh code with the same command as the first one. Before requesting or resending a code, verify that the event explicitly enables refunds; if disabled or unverifiable, do not request or resend it. Revoking a code remains available when refunds are disabled or the setting cannot be verified.
+What an agent can do: Fai can resend or revoke the code for an order. The CLI requests a fresh code with the same command as the first one. Before requesting or resending a code, verify that the event explicitly enables refunds; if disabled or unverifiable, do not request or resend it. Revoking a code remains available when refunds are disabled or the setting cannot be verified. If the request is unclear, ask whether to resend or revoke before choosing a prompt.
 
-Prompt for Fai: "Revoke the refund authorisation code for order <ORDER NUMBER> on <EVENT NAME>"
+Prompt for Fai to resend: "For order <ORDER NUMBER> on <EVENT NAME>, first verify that the event explicitly enables refunds. If it does, resend the refund authorisation code. If refunds are disabled or the setting cannot be verified, do not request or resend a code or change the setting. Do not revoke the code."
+
+Prompt for Fai to revoke: "Revoke the refund authorisation code for order <ORDER NUMBER> on <EVENT NAME>. Do not request or resend a code."
 
 #### Then: Let buyers request their own refund
 

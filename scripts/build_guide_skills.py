@@ -317,7 +317,8 @@ def guide_section(guide, write_tools):
             follow_up_summary += (
                 ' Before requesting or resending a code, verify that the event explicitly enables refunds; '
                 'if disabled or unverifiable, do not request or resend it. Revoking a code remains available '
-                'when refunds are disabled or the setting cannot be verified.'
+                'when refunds are disabled or the setting cannot be verified. If the request is unclear, '
+                'ask whether to resend or revoke before choosing a prompt.'
             )
         lines += ['', f"#### Then: {follow_up['heading']}", '', f"What an agent can do: {follow_up_summary}"]
         lines += route_lines(follow_up_paths, write_tools, guide, follow_up['heading'])
@@ -339,7 +340,19 @@ def route_lines(paths, write_tools, guide, task_title):
     if writes:
         lines += ['', 'CLI MCP tools that make changes (not available with `--read-only`): '
                   + ', '.join(f'`{tool}`' for tool in writes) + '.']
-    if paths.get('fai_prompt'):
+    if paths.get('fai_prompt') and guide.get('slug') == 'refund-an-order' and (
+            task_title == 'Resend or cancel a code you have not used'):
+        lines += [
+            '',
+            'Prompt for Fai to resend: "For order <ORDER NUMBER> on <EVENT NAME>, first verify that the event '
+            'explicitly enables refunds. If it does, resend the refund authorisation code. If refunds are disabled '
+            'or the setting cannot be verified, do not request or resend a code or change the setting. '
+            'Do not revoke the code."',
+            '',
+            'Prompt for Fai to revoke: "Revoke the refund authorisation code for order <ORDER NUMBER> on '
+            '<EVENT NAME>. Do not request or resend a code."',
+        ]
+    elif paths.get('fai_prompt'):
         prompt = paths['fai_prompt']
         if guide.get('family') == 'memberships' and prompt in MEMBERSHIP_EXAMPLE_PROMPTS:
             prompt = (f"For <BRAND NAME> memberships, help me with this task: {task_title}. "
