@@ -30,9 +30,11 @@ This skill covers checkout questions, order approval, refunds, transfers, waitin
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
 4. **Keep secrets out of the chat.** The organiser enters passwords, API keys and emailed
    verification or refund authorisation codes in the Ticket Fairy field that asks for them or
-   in their own terminal. Keep access and refresh tokens out of model-visible tool output too.
+   in their own terminal. Keep API keys, access tokens, refresh tokens and other secrets out of model-visible tool output.
    A client runtime can handle claim-issued credentials outside model-visible tool output and
-   attach them to authorised requests. If it cannot, use the organiser’s dashboard instead.
+   attach them to authorised requests. If the claim runtime is unavailable, use the CLI or Personal Access Token
+   method when it keeps credentials outside model-visible output. If no safe credential path is available,
+   use the organiser’s dashboard instead.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
@@ -438,12 +440,12 @@ Return the face value of a paid order to the buyer's card from the Orders page, 
 
 For: Returning a buyer's money for an order they no longer want.
 
-What an agent can do: Fai can find the order, show the buyer and amount, and request a refund authorisation code when the associated event explicitly enables dashboard refunds. The organiser enters the code privately in the Ticket Fairy dashboard or their own terminal. MCP exposes refund tools, but an external assistant must not receive the code, including in a tool call. Before requesting a refund code through any route, verify the order’s associated event and that its `flagAllowDashboardRefunds` is explicitly true; if false or unverifiable, do not request a code.
+What an agent can do: Fai can find the order, show the buyer and amount, and request a refund authorisation code when the associated event explicitly enables dashboard refunds. The organiser enters the code privately in the Ticket Fairy dashboard or their own terminal. The organiser must ask Fai, use organiser MCP, or run `ticketfairy event get <EVENT_ID>` to recheck the order’s actual event and that `flagAllowDashboardRefunds` is explicitly true immediately before entering the code. If the event or setting is off or unknown, stop. MCP exposes refund tools, but an external assistant must not receive the code, including in a tool call. Before requesting a refund code through any route, verify the order’s associated event and that its `flagAllowDashboardRefunds` is explicitly true; if false or unverifiable, do not request a code.
 
 Command line:
 
 - Email yourself the authorisation code for an order without refunding it: `ticketfairy order refund <ORDER_HASH> --request-code-only`
-- Only the organiser runs this in their own terminal and enters the code privately; do not run it through an assistant tool: `ticketfairy order refund <ORDER_HASH> --code <CODE>`
+- Immediately before this command, the organiser must ask Fai, use organiser MCP, or run `ticketfairy event get <EVENT_ID>` to recheck the actual event and that `flagAllowDashboardRefunds` is explicitly true; if either is off or unknown, stop. Only the organiser runs this in their own terminal and enters the code privately; do not run it through an assistant tool: `ticketfairy order refund <ORDER_HASH> --code <CODE>`
 
 CLI MCP tools that read: `select_event`, `get_order`.
 

@@ -26,11 +26,12 @@ is in https://www.ticketfairy.com/auth.md; this skill is the short path.
 | Your runtime reads secrets from its environment or a secret store | A Personal Access Token the person creates at https://manage.ticketfairy.com/account (Personal Access Tokens section) and stores in `TICKET_FAIRY_API_KEY` themselves |
 
 Never ask the person to paste a token into the chat, and never put one in a URL, a file you commit
-or a log. A token in a conversation stays in its history. The runtime must keep the claim token,
-access token and refresh token out of model-visible tool output and attach credentials to requests
-outside the model context. If your runtime cannot do that, do not start the claim ceremony; help
-the organiser use the dashboard instead. Store a refresh token only in a secure runtime store; if
-none is available, do not retain it after the session.
+or a log. A token in a conversation stays in its history. Keep API keys, claim tokens, access tokens,
+refresh tokens and other secrets out of model-visible tool output. The runtime must attach credentials
+to requests outside the model context. If your runtime cannot do that for a claim, do not start the
+claim ceremony. Use the CLI or a Personal Access Token when it keeps credentials outside model-visible
+output; otherwise help the organiser use the dashboard. Store a refresh token only in a secure runtime
+store; if none is available, do not retain it after the session.
 
 ## Claim ceremony
 
@@ -93,7 +94,7 @@ send only the parts they choose.
 
 | Answer | What to do |
 | --- | --- |
-| 401 | The token expired or was revoked. If securely held, the runtime refreshes it without revealing the request or response to the model. If that is unavailable, help the organiser use the dashboard. |
+| 401 | The token expired or was revoked. If securely held, the runtime refreshes it without revealing the request or response to the model. If that is unavailable, sign in again through the CLI or use a different valid Personal Access Token when credentials stay outside model-visible output; otherwise help the organiser use the dashboard. |
 | 403 | The person's role does not allow it. Tell them; do not retry. |
 | 422 | Read the message and correct the request. `no_dashboard_access` means the account has no organiser access. |
 | 429 | Wait for `Retry-After`. Do not retry in parallel. |

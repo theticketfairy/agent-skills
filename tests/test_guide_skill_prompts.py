@@ -108,12 +108,36 @@ class GuideSkillPromptTest(unittest.TestCase):
         guidance = build.how_to_work('integrations')
         self.assertIn('claim-issued credentials', guidance)
         self.assertIn('outside model-visible tool output', guidance)
-        self.assertIn('use the organiser’s dashboard', guidance)
+        self.assertIn('API keys, access tokens, refresh tokens and other secrets out of model-visible tool output', guidance)
+        self.assertIn('If the claim runtime is unavailable', guidance)
+        self.assertIn('CLI or Personal Access Token', guidance)
+        self.assertIn('If no safe credential path is available', guidance)
         claim = (Path(__file__).parents[1] / 'skills/connect-organiser-account/SKILL.md').read_text()
         self.assertIn('model-visible tool output', claim)
         self.assertIn('If your runtime cannot do that', claim)
+        self.assertIn('CLI or a Personal Access Token', claim)
+        self.assertIn('API keys', claim)
         self.assertIn('runtime refreshes it without revealing the request or response', claim)
+        self.assertIn('sign in again through the CLI or use a different valid Personal Access Token', claim)
         self.assertNotIn('If the person has no secret store for\nyou, use the claim ceremony instead', claim)
+        cli = (Path(__file__).parents[1] / 'skills/manage-events-with-the-cli/SKILL.md').read_text()
+        self.assertIn('API keys, access tokens, refresh tokens and other secrets out of model-visible tool output', cli)
+        self.assertIn('Do not print or inspect `TICKET_FAIRY_API_KEY`', cli)
+
+    def test_refund_handoff_rechecks_before_organiser_enters_code(self):
+        guide = {'title': 'Refund', 'slug': 'refund-an-order', 'summary': 'Refund',
+                 'agent_paths': {'summary': 'Refund', 'fai_prompt': 'Refund',
+                                 'cli': {'commands': [{'does': 'Use code', 'run': 'ticketfairy order refund <ORDER_HASH> --code <CODE>'}]}}}
+        result = build.guide_section(guide, {'refund_order'})
+        self.assertIn('organiser must ask Fai, use organiser MCP, or run `ticketfairy event get <EVENT_ID>` to recheck', result)
+        self.assertIn('immediately before entering the code', result)
+        self.assertIn('If the event or setting is off or unknown, stop', result)
+        self.assertIn('external assistant must not receive the code', result)
+        self.assertIn('Only the organiser runs this in their own terminal', result)
+        command = next(line for line in result.splitlines() if '`ticketfairy order refund <ORDER_HASH> --code <CODE>`' in line)
+        self.assertIn('Immediately before this command', command)
+        self.assertIn('`flagAllowDashboardRefunds` is explicitly true', command)
+        self.assertIn('if either is off or unknown, stop', command)
 
     def test_membership_refund_prompt_does_not_request_codes_or_enable_settings(self):
         guide = {'family': 'memberships', 'slug': 'look-after-your-members', 'title': 'Members'}

@@ -30,9 +30,11 @@ This skill covers tiers and perks, membership card entry, offers, trials and gif
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
 4. **Keep secrets out of the chat.** The organiser enters passwords, API keys and emailed
    verification or refund authorisation codes in the Ticket Fairy field that asks for them or
-   in their own terminal. Keep access and refresh tokens out of model-visible tool output too.
+   in their own terminal. Keep API keys, access tokens, refresh tokens and other secrets out of model-visible tool output.
    A client runtime can handle claim-issued credentials outside model-visible tool output and
-   attach them to authorised requests. If it cannot, use the organiser’s dashboard instead.
+   attach them to authorised requests. If the claim runtime is unavailable, use the CLI or Personal Access Token
+   method when it keeps credentials outside model-visible output. If no safe credential path is available,
+   use the organiser’s dashboard instead.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the

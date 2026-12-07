@@ -208,9 +208,11 @@ HOW_TO_WORK = """## How to work
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
 4. **Keep secrets out of the chat.** The organiser enters passwords, API keys and emailed
    verification or refund authorisation codes in the Ticket Fairy field that asks for them or
-   in their own terminal. Keep access and refresh tokens out of model-visible tool output too.
+   in their own terminal. Keep API keys, access tokens, refresh tokens and other secrets out of model-visible tool output.
    A client runtime can handle claim-issued credentials outside model-visible tool output and
-   attach them to authorised requests. If it cannot, use the organiser’s dashboard instead.
+   attach them to authorised requests. If the claim runtime is unavailable, use the CLI or Personal Access Token
+   method when it keeps credentials outside model-visible output. If no safe credential path is available,
+   use the organiser’s dashboard instead.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
@@ -329,8 +331,11 @@ def corrected_guide(guide):
         paths['summary'] = (
             'Fai can find the order, show the buyer and amount, and request a refund authorisation code '
             'when the associated event explicitly enables dashboard refunds. The organiser enters the code privately in the '
-            'Ticket Fairy dashboard or their own terminal. MCP exposes refund tools, but an external '
-            'assistant must not receive the code, including in a tool call.'
+            'Ticket Fairy dashboard or their own terminal. The organiser must ask Fai, use organiser MCP, or run '
+            '`ticketfairy event get <EVENT_ID>` to recheck the order’s actual event and that '
+            '`flagAllowDashboardRefunds` is explicitly true immediately before '
+            'entering the code. If the event or setting is off or unknown, stop. '
+            'MCP exposes refund tools, but an external assistant must not receive the code, including in a tool call.'
         )
         paths['fai_prompt'] = (
             'Find order <ORDER NUMBER> on <EVENT NAME>, show me the buyer, tickets and amount, and '
@@ -339,7 +344,11 @@ def corrected_guide(guide):
         )
         for command in (paths.get('cli') or {}).get('commands') or []:
             if '--code <CODE>' in command.get('run', ''):
-                command['does'] = 'Only the organiser runs this in their own terminal and enters the code privately; do not run it through an assistant tool'
+                command['does'] = ('Immediately before this command, the organiser must ask Fai, use organiser MCP, '
+                                   'or run `ticketfairy event get <EVENT_ID>` to recheck the actual event and '
+                                   'that `flagAllowDashboardRefunds` is explicitly true; '
+                                   'if either is off or unknown, stop. Only the organiser runs this in their own '
+                                   'terminal and enters the code privately; do not run it through an assistant tool')
     for follow_up in guide.get('follow_ups') or []:
         follow_paths = follow_up.get('agent_paths') or {}
         if slug == 'find-your-way-around-the-dashboard-home' and follow_up.get('heading') == 'Accept or decline an invitation':
