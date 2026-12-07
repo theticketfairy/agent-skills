@@ -22,12 +22,16 @@ class GuideSkillPromptTest(unittest.TestCase):
 
     def test_refund_prompts_include_the_event_precondition(self):
         old = next(s for s in build.MEMBERSHIP_EXAMPLE_PROMPTS if s.startswith('For the member'))
-        guide = {'family': 'memberships', 'slug': 'look-after-your-members'}
+        guide = {'family': 'memberships', 'slug': 'look-after-your-members', 'title': 'Look after your event members'}
         result = '\n'.join(build.route_lines({'fai_prompt': old}, set(), guide, 'Refund a payment'))
         self.assertIn('event explicitly enables refunds', result)
-        self.assertIn('do not change the setting', result)
+        self.assertIn('or change the setting', result)
+        general = '\n'.join(build.route_lines({'fai_prompt': old}, set(), guide, guide['title']))
+        self.assertIn('event explicitly enables refunds', general)
+        self.assertIn('or change the setting', general)
         ordinary = '\n'.join(build.route_lines({'fai_prompt': old}, set(), guide, 'Cancel a membership'))
-        self.assertNotIn('event explicitly enables refunds', ordinary)
+        self.assertIn('If the request includes a refund', ordinary)
+        self.assertIn('Other authorised actions may proceed', ordinary)
 
     def test_sample_offer_prices_are_not_suggested_as_requested_terms(self):
         example = next(s for s in build.MEMBERSHIP_EXAMPLE_PROMPTS if s.startswith('Create a founder offer'))

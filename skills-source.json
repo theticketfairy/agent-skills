@@ -33,7 +33,7 @@
       "guide_export_sha256": "08f8f5853b12f010d09272afc15340f56bf99470f0c309d2148c77342dfcf236",
       "cli_commit": "816be8078e14d543043baca03e940ba330fab726",
       "published_skill_sha256": "4d845c592e4f3f9faadfbb550c256f2daaad715d5bdf4e829c5a92b033d55d52",
-      "generated_skill_sha256": "82e8979266548420a222f32344c88f868256c5d5b47491e512c28e49f3b771f4",
+      "generated_skill_sha256": "954271e57ee1cc4b3a1050523891d552b22804eaf80c5ceaedf71ecd8c75e9aa",
       "notes": "Generated using the six membership guides at platform_commit and this repository template; prompt examples are adapted to the organiser's actual request. Public index and published skill hashes record live discovery evidence."
     },
     "manage-orders-and-refunds": {
@@ -42,7 +42,7 @@
       "skill_family_metadata_platform_commit": "1182c58a41f03f8fa0fb29aafd285664077ee98b",
       "combined_export_sha256": "d96ad5fc044cf89d7ddaeaa81071707816cb9218850be9034981866be1754797",
       "cli_commit": "816be8078e14d543043baca03e940ba330fab726",
-      "generated_skill_sha256": "d0d2a10a9f96bd48141c309cbe1bee582d6b40de1e8386ca986342597e343b3d",
+      "generated_skill_sha256": "b386aecd322b4f9e50858ee53a00aaa60decf6c2b561a8bcf45abe1c0063e401",
       "notes": "The previous guide snapshot reproduces the existing skill; this refresh changes only refund guidance. Current family metadata and CLI mutation-tool inventory were used for the build."
     }
   },

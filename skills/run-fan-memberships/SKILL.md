@@ -67,31 +67,31 @@ For: Giving members perks they use at your events.
 
 What an agent can do: Fai can add any of these perks to a tier with the settings you choose, and read the vouchers each member has. She shows you the tier with the change and asks before she saves it.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Give members early entry, free drinks and more at your events. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Give members early entry, free drinks and more at your events. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Tell your members first about an on-sale
 
 What an agent can do: Fai can switch on the members' early access email for your events and change when it goes out, or draft a one-off email to your members. She shows you the message and when it goes out, and asks before she switches it on or sends it.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Tell your members first about an on-sale. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Tell your members first about an on-sale. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Keep a section of your seat map for members
 
 What an agent can do: Fai can change a tier's perks and its card colours for you. She shows you the tier with the change and asks before she saves it.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Keep a section of your seat map for members. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Keep a section of your seat map for members. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Give each tier its own card colours
 
 What an agent can do: Fai can change a tier's perks and its card colours for you. She shows you the tier with the change and asks before she saves it.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Give each tier its own card colours. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Give each tier its own card colours. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Remove a perk from a tier
 
 What an agent can do: Fai can change a tier's perks and its card colours for you. She shows you the tier with the change and asks before she saves it.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Remove a perk from a tier. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Remove a perk from a tier. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 ### Grow your event membership with offers, free trials and gifts
 
@@ -103,7 +103,7 @@ For: Growing your membership with offers, trials and gifts.
 
 What an agent can do: Fai can create, change and archive offers, set a free trial on a tier, and read how many members used each offer. She shows you each change and asks before she saves it.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Grow your event membership with offers, free trials and gifts. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Grow your event membership with offers, free trials and gifts. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 ### Let members into your events with their membership card
 
@@ -115,7 +115,7 @@ For: Letting members into your events with their membership card.
 
 What an agent can do: Fai can add free entry to a tier with the events, visit limit and guests you choose, reserve a place at an event for a member, and cancel a member's reservation. She asks before each change.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Let members into your events with their membership card. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Let members into your events with their membership card. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 ### Look after your event members and their perks
 
@@ -127,73 +127,73 @@ For: Looking after your members from day to day.
 
 What an agent can do: Fai can find a member and read their history, payments and entries, and download your members list. She can also end or pause a membership, refund it only when its event explicitly enables refunds, change a member's tier, add people to a household, replace a card, mark perks delivered and post updates, and she asks you before each change.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Look after your event members and their perks. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Look after your event members and their perks. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Cancel a membership
 
 What an agent can do: Fai can do this for you once you approve it: she shows you the member and the change first, because it changes their membership or their money.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Cancel a membership. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Cancel a membership. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Undo a cancellation
 
 What an agent can do: Fai can do this for you once you approve it: she shows you the member and the change first, because it changes their membership or their money.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Undo a cancellation. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Undo a cancellation. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Refund a payment
 
 What an agent can do: Fai can do this for you once you approve it: she shows you the member and the change first, because it changes their membership or their money. Refunds require the event to have explicitly enabled them.
 
-Prompt for Fai: "First verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code or refund and do not change the setting. For <BRAND NAME> memberships, help me with this task: Refund a payment. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Refund a payment. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Pause a membership
 
 What an agent can do: Fai can do this for you once you approve it: she shows you the member and the change first, because it changes their membership or their money.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Pause a membership. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Pause a membership. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Move a member to another tier
 
 What an agent can do: Fai can do this for you once you approve it: she shows you the member and the change first, because it changes their membership or their money.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Move a member to another tier. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Move a member to another tier. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Add people to a household membership
 
 What an agent can do: Fai can do this for you once you approve it: she shows you the member and the change first, because it changes their membership or their money.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Add people to a household membership. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Add people to a household membership. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Replace a lost or shared card
 
 What an agent can do: Fai can do this for you once you approve it: she shows you the member and the change first, because it changes their membership or their money.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Replace a lost or shared card. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Replace a lost or shared card. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Give someone a free membership
 
 What an agent can do: Fai can do this for you once you approve it: she shows you the member and the change first, because it changes their membership or their money.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Give someone a free membership. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Give someone a free membership. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Deliver perks from your To deliver list
 
 What an agent can do: Fai can do this for you once you approve it: she shows you the member and the change first, because it changes their membership or their money.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Deliver perks from your To deliver list. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Deliver perks from your To deliver list. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Post an update for members only
 
 What an agent can do: Fai can do this for you once you approve it: she shows you the member and the change first, because it changes their membership or their money.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Post an update for members only. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Post an update for members only. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Download a list of your members
 
 What an agent can do: Fai can do this for you once you approve it: she shows you the member and the change first, because it changes their membership or their money.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Download a list of your members. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Download a list of your members. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 ### Reward members who bring friends into your event membership
 
@@ -205,7 +205,7 @@ For: Growing your membership through your members' friends.
 
 What an agent can do: Fai can turn member referrals on or off, set the free months each referral earns and the yearly limit, and read your referral results. She asks before she saves a change.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Reward members who bring friends into your event membership. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Reward members who bring friends into your event membership. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 ### Sell monthly and yearly memberships to your event fans
 
@@ -217,13 +217,13 @@ For: Building a paying membership around your brand.
 
 What an agent can do: Fai can set up your membership page and refund policy, create and change tiers with their prices and perks, open or archive a tier, make tickets, tables and add-ons members-only or give them member prices, and read your members and earnings. She shows you each change and asks before she saves it.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Sell monthly and yearly memberships to your event fans. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Sell monthly and yearly memberships to your event fans. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 #### Then: Keep a ticket, table or add-on for members
 
 What an agent can do: Fai can make a ticket type, table or add-on members-only for any member or the tiers you choose, give it member prices, or put it back on sale to everyone. She shows you the change and asks before she saves it.
 
-Prompt for Fai: "For <BRAND NAME> memberships, help me with this task: Keep a ticket, table or add-on for members. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
+Prompt for Fai: "If the request includes a refund, first verify that the event explicitly enables refunds. If it does not, or the setting cannot be verified, do not request a code, refund, or change the setting. Other authorised actions may proceed. For <BRAND NAME> memberships, help me with this task: Keep a ticket, table or add-on for members. My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. Respect the approval or draft-only scope I already gave; ask only for required details I have not provided."
 
 ## More
 

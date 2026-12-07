@@ -337,11 +337,12 @@ def route_lines(paths, write_tools, guide, task_title):
                       "My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. "
                       "Respect the approval or draft-only scope I already gave; ask only for required "
                       "details I have not provided.")
-        if (guide.get('slug') == 'look-after-your-members' and task_title == 'Refund a payment') or (
+        if guide.get('family') == 'memberships' or (
                 guide.get('slug') == 'refund-an-order' and task_title == guide.get('title')) or (
                 guide.get('slug') == 'let-buyers-refund-themselves' and task_title == "Refund on a buyer's behalf"):
-            prompt = ('First verify that the event explicitly enables refunds. If it does not, or the setting '
-                      'cannot be verified, do not request a code or refund and do not change the setting. ' + prompt)
+            prompt = ('If the request includes a refund, first verify that the event explicitly enables refunds. '
+                      'If it does not, or the setting cannot be verified, do not request a code, refund, or change '
+                      'the setting. Other authorised actions may proceed. ' + prompt)
         lines += ['', f'Prompt for Fai: "{prompt}"']
     return lines
 
