@@ -206,18 +206,20 @@ HOW_TO_WORK = """## How to work
    - **Fai.** Fai is the assistant inside the organiser's dashboard. When a task is not on the
      command line, give the organiser the suggested prompt to paste into Fai.
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
-4. **Keep secrets out of the chat.** The organiser enters passwords, API keys, access tokens and
-   emailed verification or refund authorisation codes directly in the Ticket Fairy dashboard field
-   that asks for them or in their own terminal. An external assistant must not receive them,
-   including through a tool call or shell command.
+4. **Keep secrets out of the chat.** The organiser enters passwords, API keys and emailed
+   verification or refund authorisation codes in the Ticket Fairy field that asks for them or
+   in their own terminal. Keep access and refresh tokens out of model-visible tool output too.
+   A client runtime can handle claim-issued credentials outside model-visible tool output and
+   attach them to authorised requests. If it cannot, use the organiser’s dashboard instead.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
    approved brand, event and recipients, and only what the person's team role allows.
 6. **Organiser access does not authorise ticket payments.** Use a separate supported checkout or
    the buyer's browser. Before payment, the buyer explicitly approves the exact tickets, quantity,
-   seller, final total and currency. Keep existing approval when those terms match; ask again when
-   a material term changes. Bank, tax and payout details stay in the organiser's own browser.
+   seller, final total and currency. Reuse approval only for the same buyer and pending checkout
+   when those terms match; ask again when a material term changes. Obtain new approval for a separate purchase,
+   even when its terms match. Bank, tax and payout details stay in the organiser's own browser.
 7. **Recover the original result after an uncertain change.** Read the original order or operation
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
@@ -254,7 +256,8 @@ REFUND_GUIDANCE = (
     "event. For a dashboard order refund, use Fai `get_event_details` or organiser MCP `get_event` "
     "to check `flagAllowDashboardRefunds` is explicitly true before requesting a code and again "
     "immediately before issuing a refund. Buyer self-service uses `flagAllowCustomerRefund`; "
-    "`flagRefunds` is relevant to postponement, and neither substitutes for dashboard permission. "
+    "`flagAllowCustomerRefundBeforePostponed` controls the pre-postponement option; neither setting substitutes for dashboard permission "
+    "or establishes permission for Freefund deposit refunds. "
     "Other refund types require their own applicable event permission and eligibility checks. "
     "Do not enable refunds merely to process a refund, even if a guide suggests it; change a "
     "setting only when the organiser separately requests and authorises it."
@@ -288,9 +291,10 @@ def corrected_guide(guide):
     paths = guide.get('agent_paths') or {}
     if slug == 'cancel-an-event':
         guide['summary'] = (
-            'Cancel the event only when it explicitly enables refunds: cancellation can initiate refund processing. '
-            'If the setting is disabled or cannot be verified, do not cancel. Tell ticket holders and '
-            'check each order before promising a refund.'
+            'If cancelling would initiate a refund, verify the relevant event permission first; '
+            'do not cancel if that permission is disabled or unknown. If the refund effect cannot be established, '
+            'do not cancel. When cancellation will not initiate a refund, '
+            'the authorised cancellation can proceed. Tell ticket holders and check each order before promising a refund.'
         )
         paths['fai_prompt'] = (
             'Open Event Details for <EVENT NAME>, tell me how many orders it has, and draft an email '
@@ -298,8 +302,9 @@ def corrected_guide(guide):
         )
     if slug == 'change-or-call-off-an-event':
         guide['summary'] += (
-            ' Before cancelling, verify that the event explicitly enables refunds: cancellation can initiate '
-            'refund processing. If the setting is disabled or cannot be verified, do not cancel.'
+            ' If cancelling or postponing would initiate a refund, verify the relevant event permission first; '
+            'do not make that change if the permission is disabled or unknown. If the refund effect cannot be established, '
+            'do not make the change. When the change will not initiate a refund, it can proceed with the required approval.'
         )
     if slug == 'password-protect-your-event':
         paths['summary'] = (
@@ -477,8 +482,9 @@ def route_lines(paths, write_tools, guide, task_title):
         if guide.get('family') == 'memberships':
             prompt = (
                 'If the request includes a refund, verify its actual associated event explicitly enables that kind '
-                'of refund. If the association or permission is off or unknown, do not refund or choose another '
-                'event. Check again immediately before issuing any refund; if disabled or unknown, do not refund. '
+                'of refund. If the association or permission is off or unknown, do not request a refund code or refund '
+                'or choose another event. Do not change the setting merely to process a refund. '
+                'Check again immediately before issuing any refund; if disabled or unknown, do not refund. '
                 'Other authorised actions may proceed. ' + prompt
             )
         elif (guide.get('slug') == 'refund-an-order' and task_title == guide.get('title')) or (

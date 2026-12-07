@@ -27,7 +27,7 @@ class GuideSkillPromptTest(unittest.TestCase):
             result = '\n'.join(build.route_lines({'fai_prompt': old}, set(), guide, task))
             self.assertIn('actual associated event explicitly enables that kind of refund', result)
             self.assertIn('association or permission is off or unknown', result)
-            self.assertIn('do not refund or choose another event', result)
+            self.assertIn('do not request a refund code or refund or choose another event', result)
             self.assertIn('Other authorised actions may proceed', result)
             self.assertNotIn('flagAllowDashboardRefunds', result)
 
@@ -53,8 +53,10 @@ class GuideSkillPromptTest(unittest.TestCase):
             self.assertIn('dashboard order refund', text)
             self.assertIn('`flagAllowDashboardRefunds` is explicitly true', text)
             self.assertIn('Buyer self-service uses `flagAllowCustomerRefund`', text)
-            self.assertIn('`flagRefunds` is relevant to postponement', text)
-            self.assertIn('neither substitutes for dashboard permission', text)
+            self.assertIn('`flagAllowCustomerRefundBeforePostponed` controls the pre-postponement option', text)
+            self.assertIn('neither setting substitutes for dashboard permission', text)
+            self.assertIn('or establishes permission for Freefund deposit refunds', text)
+            self.assertNotIn('`flagRefunds` affects postponement refund options', text)
             self.assertIn('before requesting a code and again immediately before issuing a refund', text)
             self.assertIn('Do not enable refunds merely to process a refund', text)
         self.assertEqual(build.HOW_TO_WORK, build.how_to_work('another'))
@@ -99,16 +101,34 @@ class GuideSkillPromptTest(unittest.TestCase):
     def test_checkout_uses_exact_approved_terms_without_renewal_when_unchanged(self):
         guidance = build.how_to_work('workflows')
         for text in ('exact tickets, quantity', 'seller, final total and currency',
-                     'Keep existing approval when those terms match', 'ask again when'):
+                     'same buyer and pending checkout', 'new approval for a separate purchase', 'ask again when'):
             self.assertIn(text, guidance)
+
+    def test_claim_credentials_stay_in_runtime_and_do_not_reach_the_model(self):
+        guidance = build.how_to_work('integrations')
+        self.assertIn('claim-issued credentials', guidance)
+        self.assertIn('outside model-visible tool output', guidance)
+        self.assertIn('use the organiser’s dashboard', guidance)
+        claim = (Path(__file__).parents[1] / 'skills/connect-organiser-account/SKILL.md').read_text()
+        self.assertIn('model-visible tool output', claim)
+        self.assertIn('If your runtime cannot do that', claim)
+        self.assertIn('runtime refreshes it without revealing the request or response', claim)
+        self.assertNotIn('If the person has no secret store for\nyou, use the claim ceremony instead', claim)
+
+    def test_membership_refund_prompt_does_not_request_codes_or_enable_settings(self):
+        guide = {'family': 'memberships', 'slug': 'look-after-your-members', 'title': 'Members'}
+        result = '\n'.join(build.route_lines({'fai_prompt': 'Refund a payment'}, set(), guide, 'Refund a payment'))
+        self.assertIn('do not request a refund code or refund', result)
+        self.assertIn('Do not change the setting merely to process a refund', result)
+        self.assertIn('Other authorised actions may proceed', result)
 
     def test_cancellation_does_not_promise_automatic_refunds(self):
         guide = {'title': 'Cancel an event', 'slug': 'cancel-an-event',
                  'summary': 'Ticket Fairy support refunds every order.',
                  'agent_paths': {'summary': 'Open the event.', 'fai_prompt': 'Your refund is on the way.'}}
         result = build.guide_section(guide, set())
-        self.assertIn('Cancel the event only when it explicitly enables refunds', result)
-        self.assertIn('If the setting is disabled or cannot be verified, do not cancel', result)
+        self.assertIn('If cancelling would initiate a refund', result)
+        self.assertIn('When cancellation will not initiate a refund', result)
         self.assertIn('Do not promise a refund before it is confirmed', result)
         self.assertNotIn('refunds every order', result)
 
@@ -144,8 +164,8 @@ class GuideSkillPromptTest(unittest.TestCase):
         guide = {'title': 'Change', 'slug': 'change-or-call-off-an-event', 'summary': 'Review plans',
                  'agent_paths': {'summary': 'Read the event.', 'fai_prompt': 'Show the event.'}}
         result = build.guide_section(guide, set())
-        self.assertIn('Before cancelling, verify that the event explicitly enables refunds', result)
-        self.assertIn('If the setting is disabled or cannot be verified, do not cancel', result)
+        self.assertIn('If cancelling or postponing would initiate a refund', result)
+        self.assertIn('When the change will not initiate a refund', result)
         self.assertIn('Prompt for Fai: "Show the event."', result)
 
     def test_refund_code_stays_with_organiser_and_self_service_is_not_turned_on_implicitly(self):

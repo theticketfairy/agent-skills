@@ -28,18 +28,20 @@ This skill covers promo codes, group discounts and promoter links on Ticket Fair
    - **Fai.** Fai is the assistant inside the organiser's dashboard. When a task is not on the
      command line, give the organiser the suggested prompt to paste into Fai.
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
-4. **Keep secrets out of the chat.** The organiser enters passwords, API keys, access tokens and
-   emailed verification or refund authorisation codes directly in the Ticket Fairy dashboard field
-   that asks for them or in their own terminal. An external assistant must not receive them,
-   including through a tool call or shell command.
+4. **Keep secrets out of the chat.** The organiser enters passwords, API keys and emailed
+   verification or refund authorisation codes in the Ticket Fairy field that asks for them or
+   in their own terminal. Keep access and refresh tokens out of model-visible tool output too.
+   A client runtime can handle claim-issued credentials outside model-visible tool output and
+   attach them to authorised requests. If it cannot, use the organiser’s dashboard instead.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
    approved brand, event and recipients, and only what the person's team role allows.
 6. **Organiser access does not authorise ticket payments.** Use a separate supported checkout or
    the buyer's browser. Before payment, the buyer explicitly approves the exact tickets, quantity,
-   seller, final total and currency. Keep existing approval when those terms match; ask again when
-   a material term changes. Bank, tax and payout details stay in the organiser's own browser.
+   seller, final total and currency. Reuse approval only for the same buyer and pending checkout
+   when those terms match; ask again when a material term changes. Obtain new approval for a separate purchase,
+   even when its terms match. Bank, tax and payout details stay in the organiser's own browser.
 7. **Recover the original result after an uncertain change.** Read the original order or operation
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
