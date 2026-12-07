@@ -61,6 +61,8 @@ What an agent can do: Fai can open the page where you manage tokens. You create 
 
 Command line:
 
+The organiser runs token creation or rotation in their own terminal; its secret output must not reach an assistant or tool call.
+
 - Create a token; the CLI prints it once: `ticketfairy auth tokens create "<TOKEN NAME>"`
 - Show the brands the token can act for: `ticketfairy brand list`
 
@@ -71,6 +73,8 @@ Prompt for Fai: "Open my account settings so I can create an access token"
 What an agent can do: Fai can open the page. You rotate the token and copy the new one yourself, because only you see the new value, and only once.
 
 Command line:
+
+The organiser runs token creation or rotation in their own terminal; its secret output must not reach an assistant or tool call.
 
 - Rotate a token; the CLI prints the new value once: `ticketfairy auth tokens rotate <TOKEN_ID>`
 

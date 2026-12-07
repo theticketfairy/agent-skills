@@ -20,19 +20,16 @@ class GuideSkillPromptTest(unittest.TestCase):
             prompts.append(result)
         self.assertEqual(len(prompts), len(set(prompts)))
 
-    def test_refund_prompts_include_the_event_precondition(self):
+    def test_membership_refund_requires_associated_event_without_blocking_other_actions(self):
         old = next(s for s in build.MEMBERSHIP_EXAMPLE_PROMPTS if s.startswith('For the member'))
         guide = {'family': 'memberships', 'slug': 'look-after-your-members', 'title': 'Look after your event members'}
-        result = '\n'.join(build.route_lines({'fai_prompt': old}, set(), guide, 'Refund a payment'))
-        self.assertIn('event explicitly enables refunds', result)
-        self.assertIn('or change the setting', result)
-        self.assertIn('again immediately before issuing any refund', result)
-        general = '\n'.join(build.route_lines({'fai_prompt': old}, set(), guide, guide['title']))
-        self.assertIn('event explicitly enables refunds', general)
-        self.assertIn('or change the setting', general)
-        ordinary = '\n'.join(build.route_lines({'fai_prompt': old}, set(), guide, 'Cancel a membership'))
-        self.assertIn('If the request includes a refund', ordinary)
-        self.assertIn('Other authorised actions may proceed', ordinary)
+        for task in ('Refund a payment', guide['title'], 'Cancel a membership'):
+            result = '\n'.join(build.route_lines({'fai_prompt': old}, set(), guide, task))
+            self.assertIn('actual associated event explicitly enables that kind of refund', result)
+            self.assertIn('association or permission is off or unknown', result)
+            self.assertIn('do not refund or choose another event', result)
+            self.assertIn('Other authorised actions may proceed', result)
+            self.assertNotIn('flagAllowDashboardRefunds', result)
 
     def test_sample_offer_prices_are_not_suggested_as_requested_terms(self):
         example = next(s for s in build.MEMBERSHIP_EXAMPLE_PROMPTS if s.startswith('Create a founder offer'))
@@ -47,14 +44,19 @@ class GuideSkillPromptTest(unittest.TestCase):
         example = next(iter(build.MEMBERSHIP_EXAMPLE_PROMPTS))
         self.assertIn(example, '\n'.join(build.route_lines({'fai_prompt': example}, set(), {'family': 'another'}, 'A task')))
 
-    def test_refund_policy_is_scoped_and_requires_explicit_event_setting(self):
-        for family in ('memberships', 'checkout-and-orders'):
+    def test_refund_policy_distinguishes_dashboard_and_buyer_settings(self):
+        for family in ('memberships', 'checkout-and-orders', 'event-setup', 'workflows'):
             text = build.how_to_work(family)
-            self.assertIn('unless the event explicitly enables them', text)
-            self.assertIn('Never enable refunds as part of a refund request', text)
-            self.assertIn('do not request a refund code or issue a refund', text)
-            self.assertIn('check again immediately before issuing a refund', text)
-            self.assertIn('even if a guide suggests it', text)
+            self.assertIn('actual associated event', text)
+            self.assertIn('association or relevant setting is off or unknown, stop', text)
+            self.assertIn('never substitute another event', text)
+            self.assertIn('dashboard order refund', text)
+            self.assertIn('`flagAllowDashboardRefunds` is explicitly true', text)
+            self.assertIn('Buyer self-service uses `flagAllowCustomerRefund`', text)
+            self.assertIn('`flagRefunds` is relevant to postponement', text)
+            self.assertIn('neither substitutes for dashboard permission', text)
+            self.assertIn('before requesting a code and again immediately before issuing a refund', text)
+            self.assertIn('Do not enable refunds merely to process a refund', text)
         self.assertEqual(build.HOW_TO_WORK, build.how_to_work('another'))
 
     def test_membership_refund_setting_does_not_restrict_cancellation_or_pause(self):
@@ -62,7 +64,7 @@ class GuideSkillPromptTest(unittest.TestCase):
                  'summary': 'Help them refund a payment.',
                  'agent_paths': {'summary': 'She can end, pause or refund a membership, and change its tier.'}}
         result = build.guide_section(guide, set())
-        self.assertIn('end or pause a membership, refund it only when its event explicitly enables refunds', result)
+        self.assertIn('end or pause a membership, refund it only when its associated event is verified and explicitly enables that refund', result)
         self.assertNotIn('pause or refund a membership only when', result)
 
     def test_refund_code_issuance_requires_enablement_but_revocation_does_not(self):
@@ -76,17 +78,18 @@ class GuideSkillPromptTest(unittest.TestCase):
                                             'fai_prompt': 'Revoke the refund code'}}],
         }
         result = build.guide_section(guide, {'request_refund_code'})
-        self.assertIn('Before requesting a refund code through any route, verify that the event explicitly enables refunds', result)
-        self.assertIn('Before requesting or resending a code, verify that the event explicitly enables refunds', result)
-        self.assertIn('if disabled or unverifiable, do not request or resend it', result)
+        self.assertIn('Before requesting a refund code through any route, verify the order’s associated event', result)
+        self.assertIn('Before requesting or resending a code, verify the order’s associated event', result)
+        self.assertIn('if false or unverifiable, do not request or resend it', result)
         self.assertIn('Revoking a code remains available when refunds are disabled or the setting cannot be verified', result)
         self.assertIn('ask whether to resend or revoke before choosing a prompt', result)
         self.assertIn('Prompt for Fai to resend:', result)
         self.assertIn('Prompt for Fai to revoke:', result)
         resend = next(line for line in result.splitlines() if line.startswith('Prompt for Fai to resend:'))
         revoke = next(line for line in result.splitlines() if line.startswith('Prompt for Fai to revoke:'))
-        self.assertIn('first verify that the event explicitly enables refunds', resend)
-        self.assertIn('If it does, resend the refund authorisation code', resend)
+        self.assertIn('verify its actual event', resend)
+        self.assertIn('`flagAllowDashboardRefunds` is explicitly true', resend)
+        self.assertIn('If it is, resend the refund authorisation code', resend)
         self.assertIn('do not request or resend a code or change the setting', resend)
         self.assertIn('Do not revoke the code', resend)
         self.assertIn('Revoke the refund authorisation code', revoke)
@@ -152,7 +155,7 @@ class GuideSkillPromptTest(unittest.TestCase):
         result = build.guide_section(guide, {'refund_order'})
         self.assertIn('organiser enters the code privately', result)
         self.assertIn('external assistant must not receive the code', result)
-        self.assertIn('In your own terminal, enter the code privately', result)
+        self.assertIn('Only the organiser runs this in their own terminal', result)
         self.assertNotIn('Give me the code.', result)
         workflow = {'slug': 'change-or-call-off-an-event', 'title': 'Change', 'summary': 'Change',
                     'follow_ups': [{'heading': 'Let buyers refund themselves instead',
@@ -161,12 +164,31 @@ class GuideSkillPromptTest(unittest.TestCase):
         self.assertIn('Do not change the setting unless I separately request and approve it', result)
         self.assertNotIn('Turn it on.', result)
 
+    def test_token_creation_output_stays_in_the_organisers_terminal(self):
+        for verb in ('create', 'rotate'):
+            paths = {'cli': {'commands': [{'does': 'Manage token',
+                       'run': f'ticketfairy auth tokens {verb} <TOKEN>'}]}}
+            result = '\n'.join(build.route_lines(paths, set(), {'slug': 'api-key'}, 'Manage token'))
+            self.assertIn('organiser runs token creation or rotation in their own terminal', result)
+            self.assertIn('secret output must not reach an assistant or tool call', result)
+        paths = {'cli': {'commands': [{'does': 'List', 'run': 'ticketfairy auth tokens list'}]}}
+        self.assertNotIn('secret output', '\n'.join(build.route_lines(paths, set(), {'slug': 'api-key'}, 'List')))
+
+    def test_buyer_self_service_never_requires_dashboard_refund_flag(self):
+        guide = {'slug': 'change-or-call-off-an-event', 'title': 'Change', 'summary': 'Change',
+                 'follow_ups': [{'heading': 'Let buyers refund themselves instead',
+                                  'agent_paths': {'summary': 'Open.', 'fai_prompt': 'Show it.'}}]}
+        output = build.guide_section(guide, set())
+        self.assertIn('`flagAllowCustomerRefund` self-service setting', output)
+        self.assertNotIn('flagAllowDashboardRefunds', output)
+        self.assertIn('Do not change the setting unless I separately request and approve it', output)
+
     def test_refund_guide_does_not_suggest_enabling_refunds_to_process_one(self):
         guide = {'title': 'Refund an order', 'slug': 'refund-an-order', 'summary': 'Refund',
                  'agent_paths': {'summary': 'Fai shows the order, and she can turn on dashboard refunds for the event when they are off.'}}
         result = build.guide_section(guide, set())
         self.assertNotIn('turn on dashboard refunds', result)
-        self.assertIn('event explicitly enables refunds', result)
+        self.assertIn('`flagAllowDashboardRefunds` is explicitly true', result)
 
 
 if __name__ == '__main__':

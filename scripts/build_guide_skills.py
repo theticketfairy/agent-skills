@@ -249,11 +249,15 @@ MEMBERSHIP_EXAMPLE_PROMPTS = frozenset({'Change the <TIER NAME> tier of <BRAND N
            'pays, and show me the settings before you save them'})
 
 REFUND_GUIDANCE = (
-    "Refunds are unavailable unless the event explicitly enables them. Check the event's "
-    "setting before requesting a refund code and check again immediately before issuing a refund. "
-    "If it is disabled or no applicable event can be verified, do not request a refund code or "
-    "issue a refund. Never enable refunds as part of a refund request, even if a guide suggests it; "
-    "change that setting only when the organiser separately requests and authorises it."
+    "Before a refund, verify the actual associated event and that it explicitly enables that kind "
+    "of refund. If the association or relevant setting is off or unknown, stop; never substitute another "
+    "event. For a dashboard order refund, use Fai `get_event_details` or organiser MCP `get_event` "
+    "to check `flagAllowDashboardRefunds` is explicitly true before requesting a code and again "
+    "immediately before issuing a refund. Buyer self-service uses `flagAllowCustomerRefund`; "
+    "`flagRefunds` is relevant to postponement, and neither substitutes for dashboard permission. "
+    "Other refund types require their own applicable event permission and eligibility checks. "
+    "Do not enable refunds merely to process a refund, even if a guide suggests it; change a "
+    "setting only when the organiser separately requests and authorises it."
 )
 
 
@@ -319,7 +323,7 @@ def corrected_guide(guide):
     if slug == 'refund-an-order':
         paths['summary'] = (
             'Fai can find the order, show the buyer and amount, and request a refund authorisation code '
-            'when the event explicitly enables refunds. The organiser enters the code privately in the '
+            'when the associated event explicitly enables dashboard refunds. The organiser enters the code privately in the '
             'Ticket Fairy dashboard or their own terminal. MCP exposes refund tools, but an external '
             'assistant must not receive the code, including in a tool call.'
         )
@@ -330,7 +334,7 @@ def corrected_guide(guide):
         )
         for command in (paths.get('cli') or {}).get('commands') or []:
             if '--code <CODE>' in command.get('run', ''):
-                command['does'] = 'In your own terminal, enter the code privately to refund the order'
+                command['does'] = 'Only the organiser runs this in their own terminal and enters the code privately; do not run it through an assistant tool'
     for follow_up in guide.get('follow_ups') or []:
         follow_paths = follow_up.get('agent_paths') or {}
         if slug == 'find-your-way-around-the-dashboard-home' and follow_up.get('heading') == 'Accept or decline an invitation':
@@ -363,7 +367,7 @@ def corrected_guide(guide):
             )
         if slug == 'let-buyers-refund-themselves' and follow_up.get('heading') == "Refund on a buyer's behalf":
             follow_paths['summary'] = (
-                'Fai can find an order and request a refund code when the event explicitly enables refunds. '
+                'Fai can find an order and request a refund code when its associated event explicitly enables dashboard refunds. '
                 'The organiser enters the code privately in the Ticket Fairy dashboard or their own terminal; '
                 'do not share it with an external assistant.'
             )
@@ -374,11 +378,11 @@ def corrected_guide(guide):
             )
         if slug == 'change-or-call-off-an-event' and follow_up.get('heading') == 'Let buyers refund themselves instead':
             follow_paths['summary'] = (
-                'Fai can open the event to check its self-service refund setting. The Orders page shows '
+                'Fai can open the event to check its `flagAllowCustomerRefund` self-service setting. The Orders page shows '
                 'how many buyers used it. Change the setting only on a separate organiser request and approval.'
             )
             follow_paths['fai_prompt'] = (
-                'Open <EVENT NAME> and show whether self-service refunds are enabled. Do not change the setting '
+                'Open <EVENT NAME> and show its `flagAllowCustomerRefund` self-service setting. Do not change the setting '
                 'unless I separately request and approve it.'
             )
     return guide
@@ -389,7 +393,7 @@ def guide_section(guide, write_tools):
     paths = guide.get('agent_paths') or {}
     summary = guide['summary']
     if guide.get('slug') == 'look-after-your-members':
-        summary = summary.replace('refund a payment', 'refund a payment when its event explicitly enables refunds')
+        summary = summary.replace('refund a payment', 'refund a payment only when its associated event is verified and explicitly enables that refund')
     lines = [
         f"### {guide['title']}",
         '',
@@ -403,10 +407,10 @@ def guide_section(guide, write_tools):
         summary = paths['summary']
         if guide.get('slug') == 'look-after-your-members':
             summary = summary.replace('end, pause or refund a membership',
-                                      'end or pause a membership, refund it only when its event explicitly enables refunds')
+                                      'end or pause a membership, refund it only when its associated event is verified and explicitly enables that refund')
         if guide.get('slug') == 'refund-an-order':
-            summary += (' Before requesting a refund code through any route, verify that the event explicitly '
-                        'enables refunds; if disabled or unverifiable, do not request a code.')
+            summary += (' Before requesting a refund code through any route, verify the order’s associated event and '
+                        'that its `flagAllowDashboardRefunds` is explicitly true; if false or unverifiable, do not request a code.')
         lines += ['', f"What an agent can do: {summary}"]
     else:
         lines += ['', 'What an agent can do: no agent route is recorded for this guide. Send the organiser '
@@ -419,11 +423,12 @@ def guide_section(guide, write_tools):
             continue
         follow_up_summary = follow_up_paths['summary']
         if follow_up['heading'] in ('Refund a payment', "Refund on a buyer's behalf"):
-            follow_up_summary += ' Refunds require the event to have explicitly enabled them.'
+            follow_up_summary += ' Verify the actual associated event explicitly enables that kind of refund; stop if the association or permission is off or unknown.'
         if guide.get('slug') == 'refund-an-order' and follow_up['heading'] == 'Resend or cancel a code you have not used':
             follow_up_summary += (
-                ' Before requesting or resending a code, verify that the event explicitly enables refunds; '
-                'if disabled or unverifiable, do not request or resend it. Revoking a code remains available '
+                ' Before requesting or resending a code, verify the order’s associated event and that its '
+                '`flagAllowDashboardRefunds` is explicitly true; if false or unverifiable, do not request or resend it. '
+                'Revoking a code remains available '
                 'when refunds are disabled or the setting cannot be verified. If the request is unclear, '
                 'ask whether to resend or revoke before choosing a prompt.'
             )
@@ -438,6 +443,9 @@ def route_lines(paths, write_tools, guide, task_title):
     commands = (paths.get('cli') or {}).get('commands') or []
     if commands:
         lines += ['', 'Command line:', '']
+        if any('ticketfairy auth tokens create' in command.get('run', '') or
+               'ticketfairy auth tokens rotate' in command.get('run', '') for command in commands):
+            lines += ['The organiser runs token creation or rotation in their own terminal; its secret output must not reach an assistant or tool call.', '']
         lines += [f"- {command['does'].rstrip('.')}: `{command['run']}`" for command in commands]
     tools = paths.get('mcp_tools') or []
     reads = [tool for tool in tools if tool not in write_tools]
@@ -451,8 +459,8 @@ def route_lines(paths, write_tools, guide, task_title):
             task_title == 'Resend or cancel a code you have not used'):
         lines += [
             '',
-            'Prompt for Fai to resend: "For order <ORDER NUMBER> on <EVENT NAME>, first verify that the event '
-            'explicitly enables refunds. If it does, resend the refund authorisation code. If refunds are disabled '
+            'Prompt for Fai to resend: "For order <ORDER NUMBER>, verify its actual event and that its '
+            '`flagAllowDashboardRefunds` is explicitly true. If it is, resend the refund authorisation code. If false '
             'or the setting cannot be verified, do not request or resend a code or change the setting. '
             'Do not revoke the code."',
             '',
@@ -466,13 +474,21 @@ def route_lines(paths, write_tools, guide, task_title):
                       "My exact request and the details I provided are: <MY REQUEST AND PROVIDED DETAILS>. "
                       "Respect the approval or draft-only scope I already gave; ask only for required "
                       "details I have not provided.")
-        if guide.get('family') == 'memberships' or (
-                guide.get('slug') == 'refund-an-order' and task_title == guide.get('title')) or (
+        if guide.get('family') == 'memberships':
+            prompt = (
+                'If the request includes a refund, verify its actual associated event explicitly enables that kind '
+                'of refund. If the association or permission is off or unknown, do not refund or choose another '
+                'event. Check again immediately before issuing any refund; if disabled or unknown, do not refund. '
+                'Other authorised actions may proceed. ' + prompt
+            )
+        elif (guide.get('slug') == 'refund-an-order' and task_title == guide.get('title')) or (
                 guide.get('slug') == 'let-buyers-refund-themselves' and task_title == "Refund on a buyer's behalf"):
-            prompt = ('If the request includes a refund, first verify that the event explicitly enables refunds. '
-                      'If it does not, or the setting cannot be verified, do not request a code, refund, or change '
-                      'the setting. Check the setting again immediately before issuing any refund; if it is '
-                      'disabled or cannot be verified, do not refund. Other authorised actions may proceed. ' + prompt)
+            prompt = (
+                'For a dashboard order refund, verify its actual associated event and that its '
+                '`flagAllowDashboardRefunds` is explicitly true before requesting a code and again immediately '
+                'before issuing a refund. If false or unknown, do not request a code, refund or change the setting; '
+                'do not choose an unrelated event. Other authorised actions may proceed. ' + prompt
+            )
         lines += ['', f'Prompt for Fai: "{prompt}"']
     return lines
 

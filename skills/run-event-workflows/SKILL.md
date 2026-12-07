@@ -44,7 +44,7 @@ This skill covers on-sale day, repeating last year's event, and changing plans o
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
 
-Refunds are unavailable unless the event explicitly enables them. Check the event's setting before requesting a refund code and check again immediately before issuing a refund. If it is disabled or no applicable event can be verified, do not request a refund code or issue a refund. Never enable refunds as part of a refund request, even if a guide suggests it; change that setting only when the organiser separately requests and authorises it.
+Before a refund, verify the actual associated event and that it explicitly enables that kind of refund. If the association or relevant setting is off or unknown, stop; never substitute another event. For a dashboard order refund, use Fai `get_event_details` or organiser MCP `get_event` to check `flagAllowDashboardRefunds` is explicitly true before requesting a code and again immediately before issuing a refund. Buyer self-service uses `flagAllowCustomerRefund`; `flagRefunds` is relevant to postponement, and neither substitutes for dashboard permission. Other refund types require their own applicable event permission and eligibility checks. Do not enable refunds merely to process a refund, even if a guide suggests it; change a setting only when the organiser separately requests and authorises it.
 
 ## Guides
 
@@ -77,7 +77,7 @@ Prompt for Fai: "For <EVENT NAME>, tell me what its tickets have sold and whethe
 
 #### Then: Let buyers refund themselves instead
 
-What an agent can do: Fai can open the event to check its self-service refund setting. The Orders page shows how many buyers used it. Change the setting only on a separate organiser request and approval.
+What an agent can do: Fai can open the event to check its `flagAllowCustomerRefund` self-service setting. The Orders page shows how many buyers used it. Change the setting only on a separate organiser request and approval.
 
 Command line:
 
@@ -85,7 +85,7 @@ Command line:
 
 CLI MCP tools that read: `select_event`, `get_event`.
 
-Prompt for Fai: "Open <EVENT NAME> and show whether self-service refunds are enabled. Do not change the setting unless I separately request and approve it."
+Prompt for Fai: "Open <EVENT NAME> and show its `flagAllowCustomerRefund` self-service setting. Do not change the setting unless I separately request and approve it."
 
 #### Then: Offer the ticket to another buyer
 

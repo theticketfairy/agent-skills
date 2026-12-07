@@ -44,7 +44,7 @@ This skill covers ticket types, release tiers, multi-day and timed entry, seatin
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
 
-Refunds are unavailable unless the event explicitly enables them. Check the event's setting before requesting a refund code and check again immediately before issuing a refund. If it is disabled or no applicable event can be verified, do not request a refund code or issue a refund. Never enable refunds as part of a refund request, even if a guide suggests it; change that setting only when the organiser separately requests and authorises it.
+Before a refund, verify the actual associated event and that it explicitly enables that kind of refund. If the association or relevant setting is off or unknown, stop; never substitute another event. For a dashboard order refund, use Fai `get_event_details` or organiser MCP `get_event` to check `flagAllowDashboardRefunds` is explicitly true before requesting a code and again immediately before issuing a refund. Buyer self-service uses `flagAllowCustomerRefund`; `flagRefunds` is relevant to postponement, and neither substitutes for dashboard permission. Other refund types require their own applicable event permission and eligibility checks. Do not enable refunds merely to process a refund, even if a guide suggests it; change a setting only when the organiser separately requests and authorises it.
 
 ## Guides
 
