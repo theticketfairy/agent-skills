@@ -1,0 +1,83 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Find tickets",
+      "description": "Find an event, compare nearby hotels and review your ticket options.",
+      "skills": [
+        "find-event-tickets"
+      ]
+    },
+    {
+      "title": "Get started",
+      "description": "Set up your team, find answers and get help from Fai.",
+      "skills": [
+        "start-organising-events",
+        "manage-brand-and-team",
+        "answer-ticketfairy-questions",
+        "work-with-fai"
+      ]
+    },
+    {
+      "title": "Plan an event",
+      "skills": [
+        "follow-event-type-playbooks",
+        "run-event-workflows",
+        "manage-venue-pages",
+        "book-and-advance-artists",
+        "book-hotels-and-travel-for-the-team",
+        "manage-traders-and-exhibitors"
+      ]
+    },
+    {
+      "title": "Sell tickets",
+      "skills": [
+        "set-up-event-tickets",
+        "sell-passes-and-extras",
+        "run-promotions-and-discounts",
+        "manage-invitations-and-guest-lists",
+        "manage-orders-and-refunds",
+        "solve-ticketing-problems"
+      ]
+    },
+    {
+      "title": "Reach more buyers",
+      "skills": [
+        "email-and-market-to-buyers",
+        "run-event-social-media",
+        "grow-sales-with-referrals",
+        "track-advertising-campaigns"
+      ]
+    },
+    {
+      "title": "Run the show",
+      "skills": [
+        "plan-the-running-order-and-show-day",
+        "run-event-production",
+        "run-crew-and-volunteers",
+        "run-the-site-and-safety",
+        "run-event-accreditation",
+        "run-door-check-in"
+      ]
+    },
+    {
+      "title": "Sales and payouts",
+      "skills": [
+        "read-event-reports",
+        "get-paid-for-ticket-sales",
+        "use-vault-and-capital"
+      ]
+    },
+    {
+      "title": "Connect tools",
+      "description": "Connect your organiser account, set up integrations or build with the API.",
+      "skills": [
+        "connect-organiser-account",
+        "connect-ticketfairy-integrations",
+        "manage-events-with-the-cli",
+        "build-with-the-ticketfairy-api"
+      ]
+    }
+  ]
+}
