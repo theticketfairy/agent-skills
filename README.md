@@ -12,7 +12,7 @@ nights, concerts, conferences and tours.
 
 | Skill | What it does |
 | --- | --- |
-| [`find-event-tickets`](skills/find-event-tickets/SKILL.md) | Find Ticket Fairy events, choose tickets, and help a buyer pay through supported agent checkout or browser checkout. |
+| [`find-event-tickets`](skills/find-event-tickets/SKILL.md) | Find Ticket Fairy events, choose tickets, help a buyer pay through supported agent checkout or browser checkout, compare nearby hotels and check travel booking status. |
 | [`start-organising-events`](skills/start-organising-events/SKILL.md) | Help an organiser start a Ticket Fairy workspace for ticketing or standalone event management, prepare their first event and compare published feature plans. |
 | [`connect-organiser-account`](skills/connect-organiser-account/SKILL.md) | Get a Ticket Fairy organiser credential for an AI agent, with the person's approval, and use it on the organiser API. |
 | [`manage-events-with-the-cli`](skills/manage-events-with-the-cli/SKILL.md) | Manage Ticket Fairy events, tickets, orders, customers, invitations, promotions, check-in and webhooks with the official ticketfairy CLI or its MCP server. |
