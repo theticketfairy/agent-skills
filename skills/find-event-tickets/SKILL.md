@@ -1,6 +1,6 @@
 ---
 name: find-event-tickets
-description: Find Ticket Fairy events, choose tickets, and help a buyer pay through supported agent checkout or browser checkout.
+description: Find Ticket Fairy events, choose tickets, help a buyer pay through supported agent checkout or browser checkout, compare nearby hotels and check travel booking status.
 ---
 
 # Find event tickets
@@ -31,6 +31,20 @@ Example public read:
 GET https://www.ticketfairy.com/api/v1/events/listing?search=festival&section_type=upcoming&sort=start_date&order=asc&page=1&size=20
 Accept: application/json
 ```
+
+## Find a stay near the event with WebMCP
+
+When the buyer asks about accommodation, check the tools available in their browser on the Ticket Fairy homepage, event search or event page. These WebMCP tools run in the page. If they are unavailable, follow the hotel link on the event or venue page when one is offered.
+
+1. A `search_hotels` call with just `city` returns event suggestions only. Let the buyer choose the event or venue before comparing prices.
+2. For live rates use one link from the current site, either `event_url` or the venue’s hotel search link as `venue_url` with its `venue_path` intact. Supply `check_in` and `check_out` as YYYY-MM-DD, the guest’s stated two-letter `guest_nationality` and one entry per room in `occupancies`, for example `[{"adults":2,"children_ages":[7]}]`. Ask for missing details. Never infer nationality from location.
+3. Call `get_hotel_details` with the chosen `hotel_id` from the latest search on this page, or with `{}` for the lowest listed rate. Repeat the search if the offer expires. Compare room type, currency, taxes, extra charges in `pay_at_hotel` and cancellation terms. A partial result may omit other offers. Neither tool reserves a room. Leave booking and payment to the buyer.
+
+## Check an existing travel booking
+
+On a receipt the buyer can manage, use `get_travel_booking_status` with `{}`. Elsewhere, if the page offers `get_booking_status`, call it with `{}` for a My Trips link. For a status check supply the `product` (`hotel`, `flight` or `experience` for an activity) and the Ticket Fairy `reference` from the receipt path. The browser must already have access. If it lacks access, ask the buyer to open the receipt from My Trips or their booking email. Keep private links and access codes out of chat and tool inputs.
+
+Report only the returned status. A pending payment does not confirm a booking. For event tickets, use My Orders instead.
 
 ## Connect through MCP
 
