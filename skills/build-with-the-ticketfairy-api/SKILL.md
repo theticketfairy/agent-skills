@@ -28,16 +28,22 @@ This skill covers access tokens, API keys, webhooks and selling from your own ap
    - **Fai.** Fai is the assistant inside the organiser's dashboard. When a task is not on the
      command line, give the organiser the suggested prompt to paste into Fai.
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
-4. **Keep secrets out of the chat.** Codes, passwords and tokens that the organiser receives go
-   into the Ticket Fairy dashboard: the page that asks for them, or Fai there when the guide says
-   so. They never go into your conversation with the organiser.
+4. **Keep secrets out of the chat.** The organiser enters passwords, API keys and emailed
+   verification or refund authorisation codes in the Ticket Fairy field that asks for them or
+   in their own terminal. Keep API keys, access tokens, refresh tokens and other secrets out of model-visible tool output.
+   A client runtime can handle claim-issued credentials outside model-visible tool output and
+   attach them to authorised requests. If the claim runtime is unavailable, use the CLI or Personal Access Token
+   method when it keeps credentials outside model-visible output. If no safe credential path is available,
+   use the organiser’s dashboard instead.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
    approved brand, event and recipients, and only what the person's team role allows.
-6. **Organiser access does not authorise ticket payments.** A buyer uses a separate supported
-   checkout with their explicit approval, or pays in the browser. Bank, tax and payout details
-   stay in the organiser's own browser.
+6. **Organiser access does not authorise ticket payments.** Use a separate supported checkout or
+   the buyer's browser. Before payment, the buyer explicitly approves the exact tickets, quantity,
+   seller, final total and currency. Reuse approval only for the same buyer and pending checkout
+   when those terms match; ask again when a material term changes. Obtain new approval for a separate purchase,
+   even when its terms match. Bank, tax and payout details stay in the organiser's own browser.
 7. **Recover the original result after an uncertain change.** Read the original order or operation
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
@@ -59,6 +65,8 @@ What an agent can do: Fai can open the page where you manage tokens. You create 
 
 Command line:
 
+The organiser runs token creation or rotation in their own terminal; its secret output must not reach an assistant or tool call.
+
 - Create a token; the CLI prints it once: `ticketfairy auth tokens create "<TOKEN NAME>"`
 - Show the brands the token can act for: `ticketfairy brand list`
 
@@ -69,6 +77,8 @@ Prompt for Fai: "Open my account settings so I can create an access token"
 What an agent can do: Fai can open the page. You rotate the token and copy the new one yourself, because only you see the new value, and only once.
 
 Command line:
+
+The organiser runs token creation or rotation in their own terminal; its secret output must not reach an assistant or tool call.
 
 - Rotate a token; the CLI prints the new value once: `ticketfairy auth tokens rotate <TOKEN_ID>`
 

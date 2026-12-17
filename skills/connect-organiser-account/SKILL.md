@@ -21,17 +21,21 @@ is in https://www.ticketfairy.com/auth.md; this skill is the short path.
 
 | Situation | Method |
 | --- | --- |
-| You know the person's email address, or can ask for it. Works from a hosted service. | Claim ceremony (below) |
+| Your client runtime can run the claim ceremony and hold credentials outside the model context | Claim ceremony (below) |
 | You run on the person's own computer and can open their browser | The CLI: ask first, then `npm install -g ticketfairy` and `ticketfairy login`. See the `manage-events-with-the-cli` skill. |
 | Your runtime reads secrets from its environment or a secret store | A Personal Access Token the person creates at https://manage.ticketfairy.com/account (Personal Access Tokens section) and stores in `TICKET_FAIRY_API_KEY` themselves |
 
 Never ask the person to paste a token into the chat, and never put one in a URL, a file you commit
-or a log. A token in a conversation stays in its history. If the person has no secret store for
-you, use the claim ceremony instead.
+or a log. A token in a conversation stays in its history. Keep API keys, claim tokens, access tokens,
+refresh tokens and other secrets out of model-visible tool output. The runtime must attach credentials
+to requests outside the model context. If your runtime cannot do that for a claim, do not start the
+claim ceremony. Use the CLI or a Personal Access Token when it keeps credentials outside model-visible
+output; otherwise help the organiser use the dashboard. Store a refresh token only in a secure runtime
+store; if none is available, do not retain it after the session.
 
 ## Claim ceremony
 
-1. Ask for access:
+1. Have the credential-handling runtime ask for access without exposing the raw response to the model:
 
    ```http
    POST https://www.theticketfairy.com/api/agent/identity
@@ -40,9 +44,9 @@ you, use the claim ceremony instead.
    {"type": "service_auth", "login_hint": "person@example.com", "agent_name": "Acme Assistant"}
    ```
 
-   `agent_name` is what the person sees on the approval page. Keep `claim_token` from the response
-   in memory only, and never put it in a URL. Keep `client_id` too: store it with the refresh token,
-   because refreshing the access token needs it.
+   `agent_name` is what the person sees on the approval page. The runtime keeps `claim_token` in
+   memory only, never in a URL or model-visible output. Keep `client_id` with any securely stored
+   refresh token, because refreshing the access token needs it.
 
 2. Send the person `claim.verification_uri` and `claim.user_code` in one message:
 
@@ -50,7 +54,8 @@ you, use the claim ceremony instead.
 
    The code goes into the page they open, not back to you.
 
-3. Poll for the token every `claim.interval` seconds:
+3. Have the runtime poll for the token every `claim.interval` seconds, without returning credentials
+   to the model:
 
    ```http
    POST https://www.theticketfairy.com/api/oauth/access_token
@@ -60,13 +65,14 @@ you, use the claim ceremony instead.
    ```
 
    `authorization_pending` means wait and poll again. `expired_token` means the 30-minute window
-   closed; start again at step 1. On approval you get `access_token` and `refresh_token`. Store
-   them securely.
+   closed; start again at step 1. On approval the runtime receives `access_token` and
+   `refresh_token`; keep them in the runtime and securely store a refresh token only if supported.
 
 ## Use the token
 
-Send `Authorization: Bearer <access_token>` and `Accept: application/vnd.api+json` on every
-organiser request. Without that Accept header, some addresses answer 400 `NOT_LOGGED_IN`.
+Have the runtime attach `Authorization: Bearer <access_token>` and send `Accept: application/vnd.api+json`
+on every organiser request without revealing the token to the model. Without that Accept header,
+some addresses answer 400 `NOT_LOGGED_IN`.
 
 To check who the token acts for: `GET https://www.ticketfairy.com/api/v1/agent/identity`.
 
@@ -88,7 +94,7 @@ send only the parts they choose.
 
 | Answer | What to do |
 | --- | --- |
-| 401 | The token expired or was revoked. With a `refresh_token`, POST `grant_type=refresh_token&client_id=<client_id>&refresh_token=<refresh_token>` to the token endpoint. Otherwise ask the person again. |
+| 401 | The token expired or was revoked. If securely held, the runtime refreshes it without revealing the request or response to the model. If that is unavailable, sign in again through the CLI or use a different valid Personal Access Token when credentials stay outside model-visible output; otherwise help the organiser use the dashboard. |
 | 403 | The person's role does not allow it. Tell them; do not retry. |
 | 422 | Read the message and correct the request. `no_dashboard_access` means the account has no organiser access. |
 | 429 | Wait for `Retry-After`. Do not retry in parallel. |

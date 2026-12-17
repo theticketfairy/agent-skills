@@ -28,19 +28,27 @@ This skill covers checkout questions, order approval, refunds, transfers, waitin
    - **Fai.** Fai is the assistant inside the organiser's dashboard. When a task is not on the
      command line, give the organiser the suggested prompt to paste into Fai.
    - **Dashboard.** Otherwise, send the organiser the guide link and walk them through it.
-4. **Keep secrets out of the chat.** Codes, passwords and tokens that the organiser receives go
-   into the Ticket Fairy dashboard: the page that asks for them, or Fai there when the guide says
-   so. They never go into your conversation with the organiser.
+4. **Keep secrets out of the chat.** The organiser enters passwords, API keys and emailed
+   verification or refund authorisation codes in the Ticket Fairy field that asks for them or
+   in their own terminal. Keep API keys, access tokens, refresh tokens and other secrets out of model-visible tool output.
+   A client runtime can handle claim-issued credentials outside model-visible tool output and
+   attach them to authorised requests. If the claim runtime is unavailable, use the CLI or Personal Access Token
+   method when it keeps credentials outside model-visible output. If no safe credential path is available,
+   use the organiser’s dashboard instead.
 5. **Keep actions within the organiser's approval.** Use their explicit approval for this exact
    action, or show what you will create, change, send, refund or cancel and wait for their yes.
    Installing a skill or asking for a draft does not authorise sending messages. Use only the
    approved brand, event and recipients, and only what the person's team role allows.
-6. **Organiser access does not authorise ticket payments.** A buyer uses a separate supported
-   checkout with their explicit approval, or pays in the browser. Bank, tax and payout details
-   stay in the organiser's own browser.
+6. **Organiser access does not authorise ticket payments.** Use a separate supported checkout or
+   the buyer's browser. Before payment, the buyer explicitly approves the exact tickets, quantity,
+   seller, final total and currency. Reuse approval only for the same buyer and pending checkout
+   when those terms match; ask again when a material term changes. Obtain new approval for a separate purchase,
+   even when its terms match. Bank, tax and payout details stay in the organiser's own browser.
 7. **Recover the original result after an uncertain change.** Read the original order or operation
    before retrying. Reuse its idempotency key when the documented operation supports one. Never
    repeat an uncertain refund, transfer, message send or ticket grant as a fresh operation.
+
+Before a refund, verify the actual associated event and that it explicitly enables that kind of refund. If the association or relevant setting is off or unknown, stop; never substitute another event. For a dashboard order refund, use Fai `get_event_details` or organiser MCP `get_event` to check `flagAllowDashboardRefunds` is explicitly true before requesting a code and again immediately before issuing a refund. Buyer self-service uses `flagAllowCustomerRefund`; `flagAllowCustomerRefundBeforePostponed` controls the pre-postponement option; neither setting substitutes for dashboard permission or establishes permission for Freefund deposit refunds. Other refund types require their own applicable event permission and eligibility checks. Do not enable refunds merely to process a refund, even if a guide suggests it; change a setting only when the organiser separately requests and authorises it.
 
 ## Guides
 
@@ -317,9 +325,9 @@ Prompt for Fai: "What state is the ticket on order <ORDER NUMBER> in"
 
 #### Then: Refund on a buyer's behalf
 
-What an agent can do: Fai can refund an order for you in two steps: she asks for a code, which reaches your email address, and you give it to her with your approval before anything is refunded.
+What an agent can do: Fai can find an order and request a refund code when its associated event explicitly enables dashboard refunds. The organiser enters the code privately in the Ticket Fairy dashboard or their own terminal; do not share it with an external assistant. Verify the actual associated event explicitly enables that kind of refund; stop if the association or permission is off or unknown.
 
-Prompt for Fai: "Refund order <ORDER NUMBER> on <EVENT NAME> for <REASON>, and send me the code first"
+Prompt for Fai: "For a dashboard order refund, verify its actual associated event and that its `flagAllowDashboardRefunds` is explicitly true before requesting a code and again immediately before issuing a refund. If false or unknown, do not request a code, refund or change the setting; do not choose an unrelated event. Other authorised actions may proceed. Find order <ORDER NUMBER> on <EVENT NAME> for <REASON>, show me the amount, and request the refund code. I will enter the code privately in the Ticket Fairy dashboard or my own terminal; do not ask me to share it with an external assistant."
 
 ### Let buyers resell their tickets at face value
 
@@ -432,24 +440,26 @@ Return the face value of a paid order to the buyer's card from the Orders page, 
 
 For: Returning a buyer's money for an order they no longer want.
 
-What an agent can do: Fai can request the authorisation code for an order and, once you give her the code from your email, refund it. She shows you the order and the amount and asks you to approve before any money moves, and she can turn on dashboard refunds for the event when they are off. Your own AI assistant can do the same over the MCP server, where each refund also waits for your approval in your MCP client.
+What an agent can do: Fai can find the order, show the buyer and amount, and request a refund authorisation code when the associated event explicitly enables dashboard refunds. The organiser enters the code privately in the Ticket Fairy dashboard or their own terminal. The organiser must ask Fai, use organiser MCP, or run `ticketfairy event get <EVENT_ID>` to recheck the order’s actual event and that `flagAllowDashboardRefunds` is explicitly true immediately before entering the code. If the event or setting is off or unknown, stop. MCP exposes refund tools, but an external assistant must not receive the code, including in a tool call. Before requesting a refund code through any route, verify the order’s associated event and that its `flagAllowDashboardRefunds` is explicitly true; if false or unverifiable, do not request a code.
 
 Command line:
 
 - Email yourself the authorisation code for an order without refunding it: `ticketfairy order refund <ORDER_HASH> --request-code-only`
-- Refund the order with the code from your email: `ticketfairy order refund <ORDER_HASH> --code <CODE>`
+- Immediately before this command, the organiser must ask Fai, use organiser MCP, or run `ticketfairy event get <EVENT_ID>` to recheck the actual event and that `flagAllowDashboardRefunds` is explicitly true; if either is off or unknown, stop. Only the organiser runs this in their own terminal and enters the code privately; do not run it through an assistant tool: `ticketfairy order refund <ORDER_HASH> --code <CODE>`
 
 CLI MCP tools that read: `select_event`, `get_order`.
 
 CLI MCP tools that make changes (not available with `--read-only`): `request_refund_code`, `refund_order`.
 
-Prompt for Fai: "Find order <ORDER NUMBER> on <EVENT NAME>, show me the buyer, the tickets and the amount that would be refunded, then request the refund authorisation code and wait for me to give you the code before refunding"
+Prompt for Fai: "For a dashboard order refund, verify its actual associated event and that its `flagAllowDashboardRefunds` is explicitly true before requesting a code and again immediately before issuing a refund. If false or unknown, do not request a code, refund or change the setting; do not choose an unrelated event. Other authorised actions may proceed. Find order <ORDER NUMBER> on <EVENT NAME>, show me the buyer, tickets and amount, and request the refund authorisation code. I will enter the code privately in the Ticket Fairy dashboard or my own terminal; do not ask me to share it with an external assistant."
 
 #### Then: Resend or cancel a code you have not used
 
-What an agent can do: Fai can resend or revoke the code for an order. The CLI requests a fresh code with the same command as the first one.
+What an agent can do: Fai can resend or revoke the code for an order. The CLI requests a fresh code with the same command as the first one. Before requesting or resending a code, verify the order’s associated event and that its `flagAllowDashboardRefunds` is explicitly true; if false or unverifiable, do not request or resend it. Revoking a code remains available when refunds are disabled or the setting cannot be verified. If the request is unclear, ask whether to resend or revoke before choosing a prompt.
 
-Prompt for Fai: "Revoke the refund authorisation code for order <ORDER NUMBER> on <EVENT NAME>"
+Prompt for Fai to resend: "For order <ORDER NUMBER>, verify its actual event and that its `flagAllowDashboardRefunds` is explicitly true. If it is, resend the refund authorisation code. If false or the setting cannot be verified, do not request or resend a code or change the setting. Do not revoke the code."
+
+Prompt for Fai to revoke: "Revoke the refund authorisation code for order <ORDER NUMBER> on <EVENT NAME>. Do not request or resend a code."
 
 #### Then: Let buyers request their own refund
 
